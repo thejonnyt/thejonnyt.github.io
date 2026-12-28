@@ -7,6 +7,7 @@
 - Link checking lives in `tests/check-links.mjs` and writes `link-check-report.md`.
 
 ## Build, Test, and Development Commands
+- Run `nvm install` once and `nvm use` in new shells to select the Node 22 version required by Astro.
 - `npm run dev` starts the Astro dev server at `http://localhost:4321` with hot reload.
 - `npm run build` builds the static site into `dist/`.
 - `npm run preview` serves the production build locally for verification.

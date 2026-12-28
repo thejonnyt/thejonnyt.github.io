@@ -12,7 +12,7 @@ export default defineConfig({
     trace: 'retain-on-failure'
   },
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4391',
+    command: 'npm run preview -- --host 127.0.0.1 --port 4391 --ignore-lock',
     url: 'http://127.0.0.1:4391',
     reuseExistingServer: false
   }

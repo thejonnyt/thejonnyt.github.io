@@ -2,6 +2,9 @@
   "name": "thejonnyt-portfolio",
   "type": "module",
   "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "node tests/check-content.mjs && astro build",
@@ -13,12 +16,18 @@
     "verify": "npm run test:cv && npm run check && npm run test:e2e"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.6",
-    "astro": "^6.1.10",
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.5.3",
     "typescript": "^5.9.3"
   },
   "devDependencies": {
     "@playwright/test": "^1.50.1",
     "@types/node": "^22.20.1"
+  },
+  "overrides": {
+    "svgo@4.1.0": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }

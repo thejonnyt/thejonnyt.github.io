@@ -14,7 +14,8 @@ My personal website and online resume, built with [Astro](https://astro.build) a
 ## Quick Start
 
 ```bash
-# Install dependencies
+# Select the latest Node 22 patch and install dependencies
+nvm install
 npm install
 
 # Start development server
@@ -52,3 +53,14 @@ Everything committed here is public. Keep personal notes, private documents and 
 Install Python 3, Typst 0.14.0, Lato, Poppler (`pdftotext`) and Playwright Chromium (`npx playwright install chromium`). Run `npm run verify` to regenerate the CVs, check pagination and content, run Astro diagnostics, build both pages and exercise them in a production preview. `npm run build` alone uses the existing PDF.
 
 Pushes to `main` run verification before publishing the site to GitHub Pages. See [AGENTS.md](./AGENTS.md) for individual commands.
+
+## Dependency updates
+
+Dependabot checks npm and GitHub Actions weekly. Pull requests run verification with read-only permissions. Review and merge updates after the checks pass. Only the main branch deploys.
+
+SVGO 4.1.0 requests older selector libraries. The scoped npm overrides select patched versions of css-select and css-what. Recheck them when upgrading SVGO with `npm ls svgo css-select css-what domutils`, `npm audit` and `npm run verify`.
+
+### Follow-up after the security upgrade
+
+- [ ] Check the Pages deployment and remaining Dependabot alerts after GitHub rescans main.
+- [ ] Confirm Dependabot security updates are enabled in repository settings under Advanced Security. This is separate from weekly version updates.
