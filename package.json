@@ -18,7 +18,7 @@
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "astro": "^7.5.3",
-    "typescript": "^5.9.3"
+    "typescript": "^7.1.2"
   },
   "devDependencies": {
     "@playwright/test": "^1.50.1",
