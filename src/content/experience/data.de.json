@@ -7,133 +7,90 @@
     "endDate": "",
     "current": true,
     "cvInclude": true,
-    "description": "Entwicklung digitaler Anwendungen und Automatisierungen sowie Einführung von KI im kommunalen Mobilitätsumfeld. Ich verbinde die technische Umsetzung mit Plattformadministration, interner Beratung und praxisnaher Weiterbildung – in enger Zusammenarbeit mit den Fachbereichen.",
-    "cvDescription": "Entwicklung betrieblicher Anwendungen und Automatisierungen, Administration von KI- und Low-Code-Plattformen sowie Beratung und Weiterbildung der Fachbereiche.",
-    "atsDescription": "Spezialist Data & Innovation mit Schwerpunkt Power Platform, Prozessautomatisierung und KI-Einführung: Anwendungsentwicklung, Azure-Provisionierung, Plattformadministration, DLP-Richtlinien, Technologie- und Modellauswahl sowie interne Beratung und Schulungen.",
-    "achievementsShort": [
-      "Entwicklung einer Fahrprüfungs-App für die mobile Qualitätssicherung mit Canvas- und modellgesteuerten Power Apps; vermeidet rund 90.000 € jährliche Kosten einer vergleichbaren Marktlösung.",
-      "Aufbau eines Tools zur Erfassung und Steuerung von Digitalinitiativen mit SharePoint-Listen, nativer Teams-App und automatisierten Projektupdates über Adaptive Cards.",
-      "Administration der Power Platform und der Copilot-, Claude- und OpenAI-Workspaces; Verwaltung von Connector-DLP-Richtlinien, Sicherheitsgruppen und Azure-Ressourcen.",
-      "Gemeinsame Umsetzung von KI-Projekten mit Fachbereichen: Bedarfsklärung, Technologie- und Modellauswahl, Entwicklung von Copilot-Studio-Agenten sowie Coachings zu KI und digitalem Arbeiten."
-    ],
+    "description": "Bei den Leipziger Verkehrsbetrieben entwickle ich mit den Fachbereichen Anwendungen für den Betriebsalltag und führe KI-Agenten ein.",
+    "cvDescription": "Ich entwickle Anwendungen und automatisiere Abläufe im Nahverkehr.",
     "achievements": [
-      "Entwicklung einer Fahrprüfungs-App mit Canvas- und modellgesteuerten Power Apps, mit der die Qualitätssicherung Prüfungen auf mobilen Geräten digital durchführen kann. Die Eigenentwicklung vermeidet rund 90.000 € jährliche Kosten einer vergleichbaren Marktlösung.",
-      "Aufbau eines Projektmanagement- und Steuerungstools für Digitalinitiativen: SharePoint-Listen als Datengrundlage, eine native Teams-App und automatisierte Adaptive Cards zur Abfrage von Projektupdates.",
-      "Automatisierung von Arbeitsabläufen in Teams, Planner und Outlook mit Power Automate sowie skriptgestützte Erstellung von PowerPoint-Präsentationen.",
-      "Administration der Power Platform einschließlich DLP-Richtlinien für Connectoren und Sicherheitsgruppenverwaltung; Bereitstellung und Verwaltung von Azure-Ressourcen.",
-      "Administration der Copilot-, Claude- und OpenAI-Workspaces sowie Erstellung und Verwaltung von Agenten in Copilot Studio.",
-      "Interne Beratung zu Digital- und KI-Projekten: Anforderungen gemeinsam mit Fachbereichen erheben, Produkte, Technologien und KI-Modelle bewerten und auswählen sowie Lösungen gemeinsam umsetzen.",
-      "Praxisnahe Schulungen und Coachings zu KI und digitalem Arbeiten, um unterschiedliche digitale Vorkenntnisse aufzugreifen und Mitarbeitende bei der Einführung neuer Werkzeuge zu begleiten."
+      "Ich entwickle eine Fragebogen-App mit Editor in Power Apps für ein rund 30-köpfiges Qualitätssicherungsteam.",
+      "Fortschrittsmeldungen zu Digitalinitiativen mit SharePoint und Teams automatisiert.",
+      "Power-Platform-Umgebungen, Datenrichtlinien und Azure-Ressourcen verwaltet, unter anderem mit der Azure CLI.",
+      "KI-Agenten in Copilot Studio entwickelt und Fachbereiche im praktischen Einsatz geschult.",
+      "Mit Power Automate einen Workflow gebaut, der neue RSS-Artikel erkennt und von einem Copilot-Studio-Agenten zusammenfassen und nach Relevanz bewerten lässt."
     ],
     "technologies": [
-      "Power Apps (Canvas & Model-driven)",
-      "Power Automate",
-      "Power Platform",
-      "Copilot Studio",
-      "Azure",
-      "SharePoint",
-      "Microsoft Teams",
-      "Adaptive Cards",
-      "Planner",
-      "Outlook",
-      "Office Scripts",
-      "Microsoft 365 Copilot",
-      "Claude",
-      "OpenAI",
-      "DLP"
-    ],
-    "cvTechnologies": [
+      "Microsoft Power Platform",
       "Power Apps",
       "Power Automate",
       "Copilot Studio",
-      "Azure",
-      "SharePoint",
-      "Microsoft Teams",
-      "DLP"
+      "Azure CLI",
+      "SharePoint"
+    ],
+    "cvTechnologies": [
+      "Microsoft Power Platform",
+      "Power Apps",
+      "Power Automate",
+      "Copilot Studio",
+      "Azure CLI",
+      "SharePoint"
+    ],
+    "id": "lvb",
+    "cvBulletIds": [
+      "assessment",
+      "initiatives",
+      "administration",
+      "training",
+      "monitoring"
+    ],
+    "cvDefaultBulletIds": [
+      "assessment",
+      "monitoring"
     ]
   },
   {
     "company": "Raumdeuter GbR",
-    "position": "Mitgründer, Technical Lead (Early Stage)",
+    "position": "Mitgründer und technischer Leiter",
     "location": "Leipzig, Deutschland",
     "startDate": "2024-11",
     "endDate": "2025-12",
     "current": false,
     "cvInclude": true,
-    "description": "Entwicklung einer modernen Kommunikations- und Engagement-Plattform für Mitglieder und Fans von Vereinen und Verbänden, um Beteiligung und Engagement zu ermöglichen — eine Möglichkeit, seine Meinung zu äußern. Ich leitete die technische Entwicklung: von Konzept und Architektur bis zur Umsetzung des Produkts als kundenseitig ausgerolltes MVP mit einem 4-köpfigen Entwicklungsteam und der Koordination externer IT-Partner.",
-    "achievementsShort": [
-      "Lieferte ein kundenseitig ausgerolltes MVP 0 → 1 in unter 12 Monaten mit 30.000 € Budget, mit Fokus auf kapitaleffiziente Skalierung.",
-      "Leitete Product-Ideation-Workshops zur Ausrichtung von Vision und Product-Solution-Fit-Roadmap.",
-      "Architektur von {{ml}}/NLP-Pipelines (RAG, Sentiment, Topic Clustering) als zentrale AI/{{ml}}-Fähigkeiten.",
-      "Verantwortete Infrastruktur und DevOps-Delivery, reduzierte Release-Reibung und verbesserte Onboarding für Interns, Contractors und externe Partner."
-    ],
+    "description": "Ich leitete ein vierköpfiges Entwicklungsteam. Unsere Plattform half Sportvereinen, Rückmeldungen ihrer Fans auszuwerten.",
     "achievements": [
-      "Angesichts einer zunächst unklaren Problemkonfiguration leitete ich Product-Ideation-Workshops, um Team-Vision und Product-Solution-Fit-Roadmap auszurichten.",
-      "Aufbau der Engagement-Plattform von 0 → 1 in unter 12 Monaten mit 30.000 € Budget (voraussichtlich ca. 1,5 Mio. EUR Post-Money-Bewertung).",
-      "Verantwortlich für die Software-Architektur des SaaS: Design von {{microservices}} mit {{docker}} {{containerization}} ({{distroless}}, {{multistage-build}}) und robusten, leicht erweiterbaren {{service-mesh}}-Patterns, um schnelle Skalierung zu ermöglichen und spätere teure Neuaufbauten eines 'prototype slug' zu vermeiden.",
-      "Stabilisierung der Frontend-Delivery-Pipeline: {{nextjs}}-Builds im Multi-Workspace-Monorepo konfiguriert und optimiert sowie reproduzierbare Builds über Umgebungen sichergestellt, um Zeitaufwand und Kosten pro Dev für Plattform-Probleme zu senken.",
-      "Aufbau von {{devex}}/{{devops}}: {{cicd}}, {{linting}} und {{pre-commit-hooks}} sowie Logging und Testing über {{nextjs}}- und Python-Services hinweg; reduzierte Release-Reibung und deutlich schnelleres Onboarding neuer Teammitglieder.",
-      "Verantwortlich für Systemadministration und Networking: Microsoft-Tenant-Administration, {{ssl}}/{{dns}}-Management und {{nginx}}-Routing-Konfiguration für Domains und Services.",
-      "Entwicklung von {{ml}}- und (agentic) NLP-Pipelines in Python: {{semantic-chunking}} + {{rag}}-Vektorisierung mit {{qdrant}}, {{sentiment-analysis}}, {{topic-clustering}} und Content-Zusammenfassung als Analyse-Services und zentraler Werttreiber für Kunden.",
-      "Etablierung {{gdpr}}-konformer Datenschutz- und {{privacy-by-design}}-Praktiken, um juristische Rahmenbedingungen zu adressieren und ein wertvolles Gütesiegel zu erhalten.",
-      "End-to-End technische Delivery verantwortet und Interns, Contractors und externe Partner koordiniert; enge Zusammenarbeit mit dem Frontend-Lead."
+      "Mit dem Team in weniger als zwölf Monaten und mit 30.000 € Entwicklungsbudget einen Piloten bei einem Fußballverein umgesetzt.",
+      "In Workshops mit Vereinen konkrete Anforderungen an das Produkt erarbeitet.",
+      "Das Python-Backend für semantische Suche und Themenclustering schrieb ich vor meinem Einstieg ins KI-gestützte Programmieren.",
+      "Für die Codegenerierung von FastAPI auf gRPC umgestellt und zehn Docker-Container in der Entwicklungsumgebung vernetzt."
     ],
     "technologies": [
-      "Docker",
-      "Docker Compose",
       "Python",
-      "Bash",
-      "SpaCy",
-      "pytest",
       "FastAPI",
       "gRPC",
-      "Protocol Buffers",
-      "JavaScript",
-      "TypeScript",
-      "Next.js",
-      "React",
       "Qdrant",
-      "RAG",
-      "MongoDB",
-      "MariaDB",
-      "SQL",
-      "LLMs",
-      "NLP/ML",
-      "nginx",
-      "Linux",
+      "Docker",
       "CI/CD",
-      "GitHub",
-      "Docker Hub",
-      "git"
+      "MariaDB"
     ],
     "cvTechnologies": [
-      "Docker",
-      "Docker Compose",
       "Python",
-      "Bash",
-      "SpaCy",
-      "pytest",
       "FastAPI",
       "gRPC",
-      "Protocol Buffers",
-      "JavaScript",
-      "TypeScript",
-      "Next.js",
-      "React",
       "Qdrant",
-      "RAG",
-      "MongoDB",
-      "MariaDB",
-      "SQL",
-      "LLMs",
-      "NLP/ML",
-      "nginx",
-      "Linux",
+      "Docker",
       "CI/CD",
-      "GitHub",
-      "Docker Hub",
-      "git"
-    ]
+      "MariaDB"
+    ],
+    "id": "raumdeuter",
+    "cvBulletIds": [
+      "mvp",
+      "workshops",
+      "nlp",
+      "devops"
+    ],
+    "cvDefaultBulletIds": [
+      "mvp",
+      "nlp",
+      "devops"
+    ],
+    "cvDescription": "Technische Leitung eines vierköpfigen Entwicklungsteams für Vereinssoftware."
   },
   {
     "company": "Rahn Education (Privatschule)",
@@ -143,62 +100,61 @@
     "endDate": "2023-06",
     "current": false,
     "cvInclude": true,
-    "description": "Verantwortlich für die Betreuung talentierter Schülerinnen und Schüler (Gruppen von 4 bis 8).",
+    "description": "Mathematikunterricht für Gruppen von vier bis acht Schülerinnen und Schülern.",
     "achievements": [
       "Erstellung individuell angepasster Materialien auf Universitätsniveau, um Herausforderungen zu bieten und Interesse an Mathematik zu wecken.",
-      "Initiierung einer von Schülern geleiteten Vortragsreihe über Künstliche Intelligenz und deren Anwendungsfälle.",
+      "Eine Vortragsreihe zu künstlicher Intelligenz initiiert, in der die Jugendlichen selbst referierten.",
       "Unterricht der mathematischen Grundlagen hinter 3D-Druck und Programmierung."
     ],
-    "technologies": [
-      "MS Teams",
-      "PowerPoint",
-      "Algebra",
-      "gcode"
+    "technologies": [],
+    "cvTechnologies": [],
+    "id": "rahn",
+    "cvBulletIds": [
+      "math",
+      "lectures",
+      "printing"
     ],
-    "cvTechnologies": [
-      "MS Teams",
-      "PowerPoint",
-      "Algebra",
-      "gcode"
-    ]
+    "cvDefaultBulletIds": [
+      "lectures"
+    ],
+    "cvDescription": "Mathematikunterricht für Gruppen von vier bis acht Schülerinnen und Schülern."
   },
   {
     "company": "Kinder- und Jugendpsychiatrie, Philipps-Universität Marburg",
-    "position": "Studentische Hilfskraft",
+    "position": "Studentische Hilfskraft · Statistische Modellierung",
     "location": "Marburg, Deutschland",
     "startDate": "2019-05",
     "endDate": "2021-01",
     "current": false,
     "cvInclude": true,
-    "description": "Verantwortlich für die Validierung und Reproduktion früherer Forschungsergebnisse sowie für die Implementierung von {{ml}}-Algorithmen in R zur Lösung von Klassifikationsproblemen im Bereich der {{asd}}-Diagnose.",
+    "description": "Ich verantwortete die statistische Analyse und Modellierung. Psychologinnen, Psychologen und das ärztliche Team brachten die klinische Expertise ein.",
     "achievements": [
-      "Hyperparameter-Tuning für Decision Trees/Random Forests verbesserte die diagnostische Leistung um ca. 10–15 Prozentpunkte; die Ergebnisse stützten 3 peer-reviewte Publikationen (~70 Zitationen).",
-      "Hochgradig interdisziplinäre Zusammenarbeit mit Psychologen und Medizinern, um den klinischen Hintergrund und die Implikationen der Daten zu verstehen sowie statistische Methoden für Nicht-Data-Scientists zu erklären.",
-      "Für verlässliche Vermittlung statistischer Inhalte gelobt; Einladung, als wissenschaftlicher Mitarbeiter zu bleiben."
+      "Random Forests für fünf Altersgruppen mit teilweise unterschiedlichen Fragebögen ausgewählt und in R implementiert.",
+      "Das Forschungsteam zu möglichen Verzerrungen bei Teilgruppenanalysen beraten. Meine Arbeit floss in drei Fachpublikationen mit Peer-Review ein.",
+      "Angebot zur weiteren Mitarbeit als wissenschaftlicher Mitarbeiter erhalten."
     ],
     "technologies": [
       "R",
-      "ggplot2",
-      "tidyverse",
-      "Markdown",
-      "HTML",
-      "Machine Learning",
-      "Decision Trees",
       "Random Forests",
-      "Statistics",
-      "Interdisciplinary Collaboration"
+      "Decision Trees",
+      "ggplot2"
     ],
     "cvTechnologies": [
       "R",
-      "ggplot2",
-      "tidyverse",
-      "Markdown",
-      "HTML",
-      "Machine Learning",
-      "Decision Trees",
       "Random Forests",
-      "Statistics",
-      "Interdisciplinary Collaboration"
+      "Decision Trees",
+      "ggplot2"
+    ],
+    "id": "psychiatry",
+    "cvBulletIds": [
+      "models",
+      "collaboration",
+      "communication"
+    ],
+    "cvDescription": "Ich verantwortete die statistische Analyse, Implementierung und Modellevaluation.",
+    "cvDefaultBulletIds": [
+      "models",
+      "collaboration"
     ]
   },
   {
@@ -212,36 +168,29 @@
     "pageBreakBefore": true,
     "description": "Als Data-Analyst-Praktikant bei Westphalia DataLab GmbH arbeitete ich an einem medizinischen Diagnostikprojekt, das 3D-Bildgebung und klinische Daten kombinierte; ich entwickelte und verbesserte ein Experiment-Tracking-R/Shiny-Frontend und führte klinische Datenanalysen mit Python und R durch.",
     "achievements": [
-      "Experiment-Tracking-R/Shiny-Frontend, das auf Daten in {{mongodb}}/{{postgresql}} zugreift, verbessert, um den Workflow von Forschenden zu optimieren.",
+      "Eine R-Shiny-Oberfläche zur Nachverfolgung von Experimenten mit MongoDB und PostgreSQL verbessert.",
       "3D-Bildgebung und klinische Datensätze in Python/R analysiert, um diagnostische Erkenntnisse zu gewinnen.",
       "Praktikumsbeurteilung als ausgezeichnet bewertet."
     ],
     "technologies": [
       "Python",
-      "PyTorch",
-      "Convolutional Neural Networks",
-      "R",
-      "data.table",
-      "tidyverse",
       "R Shiny",
       "MongoDB",
-      "PostgreSQL",
-      "SQL",
-      "Git"
+      "PostgreSQL"
     ],
     "cvTechnologies": [
       "Python",
-      "PyTorch",
-      "Convolutional Neural Networks",
-      "R",
-      "data.table",
-      "tidyverse",
       "R Shiny",
       "MongoDB",
-      "PostgreSQL",
-      "SQL",
-      "Git"
-    ]
+      "PostgreSQL"
+    ],
+    "id": "westphalia",
+    "cvBulletIds": [
+      "tracking",
+      "imaging",
+      "rating"
+    ],
+    "cvDescription": "Forschungssoftware für die medizinische Bildgebung entwickelt."
   },
   {
     "company": "Red Bull Germany GmbH",
@@ -267,6 +216,11 @@
       "PowerPoint",
       "MS Office",
       "Creativity"
+    ],
+    "id": "red-bull-marketing",
+    "cvBulletIds": [
+      "portfolio",
+      "support"
     ]
   },
   {
@@ -294,6 +248,12 @@
       "PowerPoint",
       "MS Office",
       "Adobe Photoshop"
+    ],
+    "id": "red-bull-student",
+    "cvBulletIds": [
+      "brand",
+      "events",
+      "campus"
     ]
   },
   {
@@ -316,6 +276,11 @@
     "cvTechnologies": [
       "Excel",
       "MS Office"
+    ],
+    "id": "goodgame",
+    "cvBulletIds": [
+      "hr",
+      "operations"
     ]
   }
 ]

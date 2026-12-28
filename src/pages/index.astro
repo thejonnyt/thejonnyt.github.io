@@ -5,7 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TermText from '../components/TermText.astro';
 import SkillTag from '../components/SkillTag.astro';
-import SkillsRadar from '../components/SkillsRadar.astro';
+import CareerHighlights from '../components/CareerHighlights.astro';
 import MagneticContactCarousel from '../components/MagneticContactCarousel.astro';
 import PodcastPlayer from '../components/PodcastPlayer.astro';
 import LinkedInBadge from '../components/LinkedInBadge.astro';
@@ -44,7 +44,7 @@ const cvSource = {
   experience: experienceData,
   education: educationData,
   skillsDatabase,
-  projects: projectsData,
+  projects: projectsData.filter(project => project.featured),
   publications: publicationsData,
   awards: miscData.awards,
   language: 'en'
@@ -58,7 +58,7 @@ function formatDate(dateStr: string): string {
 }
 ---
 
-<BaseLayout title={`${introData.name} - Portfolio & Resume`} description={introData.tagline}>
+<BaseLayout jobTitle={introData.title} title={`${introData.name} - Portfolio & Resume`} description={introData.tagline}>
   <Header cvSource={cvSource} />
 
   <main
@@ -118,95 +118,11 @@ function formatDate(dateStr: string): string {
       </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="section" aria-labelledby="about-heading">
-      <h2 id="about-heading">About</h2>
-      <div class="bio-expandable">
-        <div class="bio-preview">
-          <TermText text={introData.bio[0]} as="p" />
-        </div>
-        {introData.bio.length > 1 && (
-          <div class="bio-full" id="bio-full-content" style="display: none;">
-            {introData.bio.slice(1).map((paragraph: string) => (
-              <TermText text={paragraph} as="p" />
-            ))}
-          </div>
-        )}
-        {introData.bio.length > 1 && (
-          <button class="bio-toggle" aria-expanded="false" aria-controls="bio-full-content">
-            <span class="toggle-text">Read more</span>
-            <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        )}
-      </div>
-    </section>
-
-    <!-- Audio Summary Section -->
-    <section id="audio-summary" class="section" aria-labelledby="audio-summary-heading">
-      <div class="audio-summary-header">
-        <button class="audio-summary-trigger play-pause-btn" type="button" aria-expanded="false" aria-controls="audio-summary-player" aria-label="Play audio summary">
-          <Icon name="play" class="icon play-icon" ariaHidden="true" />
-          <Icon name="pause" class="icon pause-icon" ariaHidden="true" style="display: none;" />
-        </button>
-        <h3 id="audio-summary-heading">Audio Summary</h3>
-      </div>
-      <p>Listen to the Summary of Johannes Profile by Google's NotebookLM.</p>
-      <div id="audio-summary-player" class="audio-summary-player" hidden>
-        <AudioSummaryPlayer />
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section
-      id="experience"
-      class="section"
-      aria-labelledby="experience-heading"
-      data-experience={JSON.stringify(experienceData)}
-      data-toggle-more-singular="Show {count} more year of experience"
-      data-toggle-more-plural="Show {count} more years of experience"
-      data-toggle-less="Show less experience"
-      data-toggle-more-fallback="Show more experience"
-    >
-      <h2 id="experience-heading">Experience</h2>
-      {experienceData.map((exp: any, index: number) => (
-        <div class="timeline-item" data-experience-index={index} data-hidden={index >= 5 ? 'true' : 'false'}>
-          <div class="timeline-header">
-            <div>
-              <h3>{exp.position}</h3>
-              <p class="text-muted">{exp.company} • {exp.location}</p>
-            </div>
-            <p class="text-muted date">
-              {formatDate(exp.startDate)} - {exp.current ? 'Present' : formatDate(exp.endDate)}
-            </p>
-          </div>
-          <TermText text={exp.description} as="p" />
-          <ul>
-            {exp.achievements.map((achievement: string) => (
-              <TermText text={achievement} as="li" />
-            ))}
-          </ul>
-          {exp.technologies && exp.technologies.length > 0 && (
-            <div class="tags">
-              {exp.technologies.map((tech: string) => (
-                <SkillTag skillName={tech} />
-              ))}
-            </div>
-          )}
-        </div>
-      ))}
-      <button class="experience-toggle" aria-expanded="false" id="experience-toggle">
-        <span class="toggle-text">Show more experience</span>
-        <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-    </section>
+    <CareerHighlights items={introData.highlights} />
 
     <!-- Projects Section -->
     <section id="projects" class="section" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Projects</h2>
+      <h2 id="projects-heading">Selected projects</h2>
       {projectsData.filter((p: any) => p.featured).map((project: any, index: number) => (
         <div class="project-card">
           <div class="project-header">
@@ -285,6 +201,52 @@ function formatDate(dateStr: string): string {
       ))}
     </section>
 
+    <!-- Experience Section -->
+    <section
+      id="experience"
+      class="section"
+      aria-labelledby="experience-heading"
+      data-experience={JSON.stringify(experienceData)}
+      data-toggle-more-singular="Show {count} more year of experience"
+      data-toggle-more-plural="Show {count} more years of experience"
+      data-toggle-less="Show less experience"
+      data-toggle-more-fallback="Show more experience"
+    >
+      <h2 id="experience-heading">Experience</h2>
+      {experienceData.map((exp: any, index: number) => (
+        <div class="timeline-item" data-experience-index={index} data-hidden={index >= 5 ? 'true' : 'false'}>
+          <div class="timeline-header">
+            <div>
+              <h3>{exp.position}</h3>
+              <p class="text-muted">{exp.company} • {exp.location}</p>
+            </div>
+            <p class="text-muted date">
+              {formatDate(exp.startDate)} - {exp.current ? 'Present' : formatDate(exp.endDate)}
+            </p>
+          </div>
+          <TermText text={exp.description} as="p" />
+          <ul>
+            {exp.achievements.map((achievement: string) => (
+              <TermText text={achievement} as="li" />
+            ))}
+          </ul>
+          {exp.technologies && exp.technologies.length > 0 && (
+            <div class="tags">
+              {exp.technologies.map((tech: string) => (
+                <SkillTag skillName={tech} />
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+      <button class="experience-toggle" aria-expanded="false" id="experience-toggle">
+        <span class="toggle-text">Show more experience</span>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </section>
+
     <!-- Publications Section -->
     {publicationsData.length > 0 && (
       <section id="publications" class="section" aria-labelledby="publications-heading">
@@ -355,14 +317,11 @@ function formatDate(dateStr: string): string {
       <div class="skills-grid">
         {skillsCategories.flatMap((category: any) =>
           category.skills.map((skill: any) => (
-            <SkillTag skillName={skill.name} showStars={true} />
+            <SkillTag skillName={skill.name} showStars={false} />
           ))
         )}
       </div>
 
-      <div class="skills-radar-wrapper">
-        <SkillsRadar size={750} />
-      </div>
     </section>
 
     <!-- Programs & Awards Section -->
@@ -422,10 +381,50 @@ function formatDate(dateStr: string): string {
       </section>
     )}
 
+    <!-- About Section -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <div class="bio-expandable">
+        <div class="bio-preview">
+          <TermText text={introData.bio[0]} as="p" />
+        </div>
+        {introData.bio.length > 1 && (
+          <div class="bio-full" id="bio-full-content" style="display: none;">
+            {introData.bio.slice(1).map((paragraph: string) => (
+              <TermText text={paragraph} as="p" />
+            ))}
+          </div>
+        )}
+        {introData.bio.length > 1 && (
+          <button class="bio-toggle" aria-expanded="false" aria-controls="bio-full-content">
+            <span class="toggle-text">Read more</span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        )}
+      </div>
+    </section>
+
+    <!-- Audio Summary Section -->
+    <section id="audio-summary" class="section" aria-labelledby="audio-summary-heading">
+      <div class="audio-summary-header">
+        <button class="audio-summary-trigger play-pause-btn" type="button" aria-expanded="false" aria-controls="audio-summary-player" aria-label="Play audio summary">
+          <Icon name="play" class="icon play-icon" ariaHidden="true" />
+          <Icon name="pause" class="icon pause-icon" ariaHidden="true" style="display: none;" />
+        </button>
+        <h3 id="audio-summary-heading">Audio Summary</h3>
+      </div>
+      <p>Listen to the Summary of Johannes Profile by Google's NotebookLM.</p>
+      <div id="audio-summary-player" class="audio-summary-player" hidden>
+        <AudioSummaryPlayer />
+      </div>
+    </section>
+
     <!-- Contact Section -->
     <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Get in Touch</h2>
-      <p>I'm currently looking for new opportunities. Feel free to reach out!</p>
+      <p>Working on scientific software or industrial data? I’d love to hear what your team is trying to figure out.</p>
 
       <div class="linkedin-badge-wrapper">
         <LinkedInBadge
@@ -448,6 +447,7 @@ function formatDate(dateStr: string): string {
 
 <style>
   .hero {
+    margin-bottom: var(--space-md);
     padding: var(--space-lg) 0;
   }
 
@@ -880,6 +880,9 @@ function formatDate(dateStr: string): string {
 
   /* Responsive */
   @media (max-width: 640px) {
+    .hero { padding: var(--space-sm) 0; }
+    .hero .contact-links { gap: .5rem; margin-top: 1rem; }
+    .hero .contact-link { padding: .5rem; font-size: .82rem; }
     .hero-content {
       flex-direction: column;
       text-align: center;
@@ -887,8 +890,8 @@ function formatDate(dateStr: string): string {
     }
 
     .profile-image {
-      width: 195px;
-      height: 195px;
+      width: 132px;
+      height: 132px;
     }
 
     .contact-links {

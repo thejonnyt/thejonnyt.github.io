@@ -1,40 +1,36 @@
 [
   {
-    "name": "AutoCoverletter",
-    "tagline": "Agent-assisted cover letter automation",
-    "description": "Automates the end-to-end cover letter workflow using agents, local MCP resources, and context engineering to keep prompts focused while staying aligned with local application data.",
+    "name": "Neural Machine Translation with Pivot Strategies",
+    "tagline": "Translating through English with limited parallel data",
+    "description": "How much translation quality can a model retain when there are few examples of direct translations between French and German? For my master’s thesis I tested English as an intermediate language.",
     "technologies": [
-      "Agent workflows",
-      "Local MCP",
-      "Context engineering",
       "Python",
-      "Codex",
-      "Typst",
-      "Notion Connections"
+      "PyTorch",
+      "OpenNMT-py",
+      "SentencePiece"
     ],
-    "startDate": "2026",
-    "endDate": "Present",
+    "startDate": "2024",
+    "endDate": "2024",
     "links": {
-      "GitHub": "https://github.com/thejonnyt/AutoCoverletter"
+      "Thesis": "/files/Thesis, Tauscher.pdf",
+      "Podcast": "/files/Thesis Podcast.mp3"
     },
     "highlights": [
-      "Automated about 90% of the cover letter writing process, including Notion sync and application tracking",
-      "Strong cover letters without flattering, lying or exaggeration",
-      "Neat design and consistency",
-      "Achieved 10%+ invitation-to-call rate during a weak hiring market"
+      "Compared transformer models using BLEU, chrF and TER while varying the amount of training data.",
+      "With 1% of the parallel data, the pivot approach reached 70–80% of the direct translation model’s quality in my experiments."
     ],
-    "featured": true
+    "featured": true,
+    "id": "nmt"
   },
   {
     "name": "Raumdeuter",
-    "tagline": "Fan relationship Management Software",
-    "description": "Listen. Understand. Act. The Raumdeuter Software helps sport clubs turn fan opinions into data-driven decisions and sustainable knowledge",
+    "tagline": "Analysing fan feedback for football clubs",
+    "description": "Hundreds of free-text responses can be difficult to act on. We built a way for clubs to explore recurring topics alongside the results of structured surveys.",
     "technologies": [
-      "too few Resources",
-      "Overtime",
-      "Creativity",
-      "Teamwork",
-      "Responsibility"
+      "Python",
+      "Qdrant",
+      "FastAPI",
+      "Docker"
     ],
     "startDate": "2024",
     "endDate": "2025",
@@ -44,52 +40,22 @@
       "Pilot (Chemie Leipzig)": "https://www.chemie-leipzig.de/fans/deine-fanstimme/deine-stimme-fuer-chemie-mehr-erfahren/"
     },
     "highlights": [
-      "Raumdeuter stands for the intuition to recognize and transform opportunities, like Thomas Müller on the field. The software provides sports clubs with the tools to translate their fans' voices into successes off the field.",
-      "Quantitative surveys, summarization of similar texts using embedded vectors and clustering methods in qualitative surveys, sentiment analysis of results for early trend detection",
-      "The software integrates seamlessly into existing systems such as websites, club apps, or member portals. This keeps everything within the familiar environment of the club. Fans do not need to learn a new platform but can participate directly where they are already active.",
-      "Pilot project (website integration + users) with a football club from the region (Chemie Leipzig)"
+      "I built Python services that group related comments using vector embeddings and analyse their sentiment.",
+      "We integrated the pilot into Chemie Leipzig’s website so fans could participate without a separate app."
     ],
-    "featured": true
-  },
-  {
-    "name": "Neural Machine Translation with Pivot Strategies",
-    "tagline": "Master's Thesis on Low-Resource Language Pairs",
-    "description": "Master's thesis demonstrating that pivot translation strategies can achieve comparable translation quality with 99% less parallel training data, making NMT viable for low-resource language pairs.",
-    "technologies": [
-      "Neural Machine Translation",
-      "Pivot-Based Translation",
-      "Transformer Architecture",
-      "OpenNMT-Library",
-      "Large Language Models",
-      "Artificial Neural Networks",
-      "OpenNMT-py",
-      "PyTorch",
-      "SentencePiece",
-      "pandas",
-      "NumPy",
-      "scikit-learn",
-      "Bash",
-      "Python"
-    ],
-    "startDate": "2024",
-    "endDate": "2024",
-    "links": {
-      "Thesis": "/files/Thesis, Tauscher.pdf",
-      "Podcast": "/files/Thesis Podcast.mp3"
-    },
-    "highlights": [
-      "Achieved 70-80% of direct translation quality using only 1% of parallel data by leveraging English as a bridge language between French and German",
-      "Best-performing pivot model showed substantial improvements over baseline: +15.4% BLEU, +5.8% chrF, and -4.7% TER scores",
-      "Demonstrated clear relationship between pivot resource availability and translation quality using transformer architecture",
-      "Provided fundamental insights for low-resource NMT and large language model development"
-    ],
-    "featured": true
+    "featured": true,
+    "id": "raumdeuter"
   },
   {
     "name": "Cook Up Kitchen",
     "tagline": "pop-up Restaurant",
     "description": "A few friends and I started a repeating pop-up Restaurant in Hamburg to explore whether food blogging could be a viable marketing strategy for restaurants, which resulted in a since then lasting business opportunity for one of us.",
-    "technologies": ["Hot Pan", "Oil", "Creativity", "Teamwork"],
+    "technologies": [
+      "Hot Pan",
+      "Oil",
+      "Creativity",
+      "Teamwork"
+    ],
     "startDate": "2013",
     "endDate": "2016",
     "links": {
@@ -100,6 +66,7 @@
       "2nd Event: Video produced by professional videographer available on Vimeo",
       "3rd Event: catered to 100 people in one night on a 3-course menu basis in a kitchen very much not designed for that purpose"
     ],
-    "featured": true
+    "featured": false,
+    "id": "kitchen"
   }
 ]

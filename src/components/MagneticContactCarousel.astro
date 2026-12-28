@@ -347,6 +347,9 @@ const text = labels[language];
       max-width: calc(100vw - var(--space-md) * 2);
     }
   }
+  @media (max-width: 640px) {
+    .tooltip { display: none; }
+  }
 </style>
 
 <script>import '../scripts/magnetic-contact-carousel.ts';</script>

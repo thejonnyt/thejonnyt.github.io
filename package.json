@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node tests/check-content.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "test:e2e": "playwright test"
@@ -15,6 +15,7 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
-    "@playwright/test": "^1.50.1"
+    "@playwright/test": "^1.50.1",
+    "@types/node": "^22.20.1"
   }
 }

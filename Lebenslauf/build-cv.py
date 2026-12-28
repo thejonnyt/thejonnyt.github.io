@@ -27,9 +27,9 @@ VARIANTS = {
     },
     "ats": {
         "output_file": CV_DIR / "cv_ats.typ",
-        "experience_filter": "all",
+        "experience_filter": "curated",
         "max_technologies": None,
-        "skills_mode": "all",
+        "skills_mode": "featured",
         "curated_note": False,
         "include_publications": False,
         "include_programs_awards": False,
@@ -82,7 +82,7 @@ def escape_typst(text: str) -> str:
 
     # Clean up any leftover weirdness, but less aggressively
     text = re.sub(r'\s+', ' ', text)  # Multiple spaces -> single space
-    text = re.sub(r'\s*,\s*', ', ', text) # Normalize commas
+    # Preserve thousands separators in monetary amounts.
 
     # Escape special Typst characters
     text = text.replace("#", "\\#")
@@ -148,10 +148,15 @@ def generate_experience_section(
 
         short_achievements = exp.get("achievementsShort") or exp.get("achievements_short")
         achievements_source = short_achievements if short_achievements else exp.get("achievements", [])
+        bullet_ids = exp.get("cvBulletIds")
+        if bullet_ids:
+            by_id = dict(zip(bullet_ids, achievements_source, strict=True))
+            selected = exp.get("cvDefaultBulletIds", bullet_ids[:2])
+            achievements_source = [by_id[key] for key in selected]
         achievements = format_achievements(achievements_source, variant)
         if variant == "ats" and exp.get("atsTechnologies"):
             raw_technologies = exp.get("atsTechnologies", [])
-        elif exp.get("cvTechnologies"):
+        elif "cvTechnologies" in exp:
             raw_technologies = exp.get("cvTechnologies", [])
         else:
             raw_technologies = exp.get("technologies", [])
@@ -207,7 +212,7 @@ def generate_education_section(data: List[Dict], variant: str) -> str:
         end = edu.get("endDate", "")
 
         title = f"{degree} {field}"
-        highlights = format_achievements(edu.get("highlights", []), variant)
+        highlights = format_achievements(edu.get("highlights", [])[:1] if edu.get("id") != "leipzig" else edu.get("highlights", []), variant)
 
         lines.append("#simple-entry(")
         lines.append(f'  "{title}",')
@@ -403,6 +408,9 @@ def build_cv(
     lines.append(generate_education_section(education, variant))
     if config.get("include_publications", True):
         lines.append(generate_publications_section(publications))
+    lines.append('#section("Research")')
+    lines.append(f'{len(publications)} peer-reviewed papers on clinical classification and statistical evaluation. '
+                 f'#link("{intro["website"]}/#publications")[Publication list and DOIs]')
     lines.append(generate_skills_section(skills_db, config["skills_mode"]))
     if config.get("include_programs_awards", True):
         lines.append(generate_programs_awards_section(misc, variant))

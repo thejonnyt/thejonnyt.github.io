@@ -271,6 +271,9 @@ const copyButtonId = `${idPrefix}-copy-resume-btn`;
       max-width: calc(100vw - var(--space-md) * 2);
     }
   }
+  @media (max-width: 640px) {
+    .tooltip { display: none; }
+  }
 </style>
 
 <script>import '../scripts/copy-resume.ts';</script>

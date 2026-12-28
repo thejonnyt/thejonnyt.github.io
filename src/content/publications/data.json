@@ -20,7 +20,8 @@
       "doi": "https://doi.org/10.1186/s13229-022-00491-9"
     },
     "citations": 16,
-    "featured": true
+    "featured": true,
+    "id": "phenotypes"
   },
   {
     "title": "Is the Combination of {{ados}} and {{adi-r}} Necessary to Classify {{asd}}? Rethinking the “Gold Standard” in Diagnosing ASD",
@@ -43,7 +44,8 @@
       "doi": "https://doi.org/10.3389/fpsyt.2021.727308"
     },
     "citations": 45,
-    "featured": true
+    "featured": true,
+    "id": "ados"
   },
   {
     "title": "Identification of the most indicative and discriminative features from diagnostic instruments for children with autism",
@@ -66,6 +68,7 @@
       "doi": "https://doi.org/10.1002/jcv2.12023"
     },
     "citations": 9,
-    "featured": true
+    "featured": true,
+    "id": "indicators"
   }
 ]

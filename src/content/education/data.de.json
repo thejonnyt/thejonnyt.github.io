@@ -9,7 +9,8 @@
     "highlights": [
       "Gesamtnote: 1,7, persönlicher Schwerpunkt auf fortgeschrittener Statistik, {{ml}}, Data Privacy, {{llm}}s",
       "Masterarbeit (1,1): {{nmt}} mit {{transformers}} - Nutzung der {{pivot-technique}} für Sprachpaare mit geringen Ressourcen"
-    ]
+    ],
+    "id": "leipzig"
   },
   {
     "institution": "Philipps-Universität Marburg",
@@ -21,7 +22,8 @@
     "highlights": [
       "Bachelorarbeit (1,7): Multidimensionale Datenexploration und Visualisierung von Membranprotein-Attributen",
       "Schwerpunkte: Mathematik, Statistik, Informatik und Programmierung"
-    ]
+    ],
+    "id": "marburg"
   },
   {
     "institution": "HAW Hamburg",
@@ -33,6 +35,7 @@
     "highlights": [
       "Bachelorarbeit (1,7): Einsatz der {{lda}} als Alternative zur Baumanalyse - methodologische Bewertung und exemplarische Implementierung anhand einer Umfrage zum Erfolg von Filmen.",
       "Schwerpunkte: Marketing, Engineering und Betriebswirtschaftslehre"
-    ]
+    ],
+    "id": "hamburg"
   }
 ]

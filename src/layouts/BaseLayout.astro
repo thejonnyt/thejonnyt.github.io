@@ -6,6 +6,7 @@ import '../styles/global.css';
 
 interface Props {
   title?: string;
+  jobTitle?: string;
   description?: string;
   lang?: string;
 }
@@ -34,7 +35,7 @@ const personJsonLd = {
   name: "Johannes Tauscher",
   url: "https://thejonnyt.github.io/",
   image: ogImageUrl,
-  jobTitle: "Technical Generalist",
+  jobTitle: Astro.props.jobTitle,
   sameAs: [
     "https://www.linkedin.com/in/johannes-tauscher/"
   ]

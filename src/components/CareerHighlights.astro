@@ -1,0 +1,43 @@
+---
+interface Props {
+  items: { value: string; label: string; target: string }[];
+}
+const { items } = Astro.props;
+---
+<ul class="highlights">
+  {items.map(item => (
+    <li><a href={'#' + item.target}><strong>{item.value}</strong>{item.label}</a></li>
+  ))}
+</ul>
+<style>
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    padding: var(--space-md) 0;
+    margin: 0 0 var(--space-lg);
+    list-style: none;
+    border-block: 1px solid var(--color-border);
+  }
+  .highlights li { margin: 0; }
+  .highlights a {
+    display: block;
+    font-size: .95rem;
+    color: var(--color-muted);
+    line-height: 1.45;
+    text-decoration: none;
+  }
+  strong {
+    display: block;
+    color: var(--color-accent);
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    letter-spacing: -.025em;
+    font-variant-numeric: tabular-nums;
+  }
+  a:hover strong, a:focus-visible strong { text-decoration: underline; }
+  @media (max-width: 680px) {
+    .highlights { grid-template-columns: 1fr; gap: .9rem; }
+    .highlights a { display: grid; grid-template-columns: 7rem 1fr; align-items: baseline; gap: .6rem; font-size: .88rem; }
+    strong { font-size: 1.08rem; }
+  }
+</style>

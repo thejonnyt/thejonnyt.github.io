@@ -294,6 +294,7 @@ const tooltipId = (showTooltip && skillData)
   }
 
   /* Prevent tooltip from going off-screen on mobile */
+  .skill-tag:not(:hover):not(:focus-within) .skill-tooltip { display: none; }
   @media (max-width: 640px) {
     .skill-tooltip {
       min-width: auto;

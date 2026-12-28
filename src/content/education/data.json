@@ -9,7 +9,8 @@
     "highlights": [
       "Overall Score: 1.7, personal focus on advanced statistics, {{ml}}, data privacy, and {{llm}} applications.",
       "Master's Thesis (1.1): {{nmt}} with {{transformers}} - Leveraging the {{pivot-technique}} for Low-Resource Language Pairs."
-    ]
+    ],
+    "id": "leipzig"
   },
   {
     "institution": "Philipps University Marburg",
@@ -21,7 +22,8 @@
     "highlights": [
       "Bachelor's Thesis (1.7): Multidimensional Data Exploration and Visualization of Membrane Proteins Attributes.",
       "Curriculum focuses on mathematics, statistics, computer science and programming."
-    ]
+    ],
+    "id": "marburg"
   },
   {
     "institution": "HAW Hamburg",
@@ -33,6 +35,7 @@
     "highlights": [
       "Bachelor's Thesis (1.7): Use of {{lda}} as an alternative to tree analysis - methodological evaluation and exemplary implementation using a survey on the success of movies.",
       "Curriculum focuses on marketing, engineering and business administration."
-    ]
+    ],
+    "id": "hamburg"
   }
 ]

@@ -10,11 +10,10 @@
 #let light-gray = rgb("#edededff")    // A light, subtle gray for dividers (solid)
 
 // === Typography Tokens ===
-/usr/share/fonts/truetype/ubuntu/[wdth,wght].ttf
 #let body-font = "Lato"
 #let heading-font = "Lato"
-#let base-font-size = 10.5pt
-#let base-leading = 0.55em
+#let base-font-size = 10pt
+#let base-leading = 0.46em
 #let header-name-size = 24pt
 #let header-title-size = 11pt
 #let header-summary-size = 10pt
@@ -26,7 +25,7 @@
 #let publication-meta-size = 9.5pt
 
 // === Layout & Spacing Tokens ===
-#let page-margin = (x: 1.8cm, top: 2cm, bottom: 40pt)
+#let page-margin = (x: 1.8cm, top: 1.5cm, bottom: 40pt)
 #let header-gap-sm = 0em
 #let header-gap-md = 0.5em
 #let header-divider-gap = 0em
@@ -34,9 +33,9 @@
 #let section-top-gap = 0.6em
 #let section-title-gap = 0.15em
 #let section-bottom-gap = 0.35em
-#let entry-gap = 0.7em
+#let entry-gap = 0.5em
 #let list-indent = 0.5em
-#let list-spacing = 0.7em
+#let list-spacing = 0.4em
 #let description-list-gap = 0.4em
 #let skills-row-gap = 0.066em
 #let publication-line-gap = 0.4em

@@ -7,120 +7,90 @@
     "endDate": "",
     "current": true,
     "cvInclude": true,
-    "description": "Developing business applications and automations and introducing AI in public transport. I combine technical delivery with platform administration, internal consulting and practical training, working closely with business departments.",
-    "cvDescription": "Business application development and process automation, AI and low-code platform administration, and consulting and training for business departments.",
-    "atsDescription": "Data & Innovation Specialist focused on Power Platform, process automation and AI adoption: application development, Azure provisioning, platform administration, DLP policies, technology and model selection, internal consulting and training.",
-    "achievementsShort": [
-      "Built a driving assessment application for mobile quality assurance using canvas and model-driven Power Apps, avoiding approximately €90,000 in annual costs for a comparable commercial solution.",
-      "Built a tool to track and manage digital initiatives using SharePoint lists, a native Teams app and automated project updates through Adaptive Cards.",
-      "Administer Power Platform and Copilot, Claude and OpenAI workspaces; manage connector DLP policies, security groups and Azure resources.",
-      "Deliver AI projects with business departments, from requirements and technology and model selection to Copilot Studio agents and practical coaching on AI and digital work."
-    ],
+    "description": "At Leipzig’s public transport operator, I work with operational teams to turn manual processes into applications and introduce AI agents into their workflows.",
+    "cvDescription": "I build applications and automate workflows for public transport teams.",
     "achievements": [
-      "Built a driving assessment application using canvas and model-driven Power Apps, enabling quality assurance staff to conduct assessments digitally on mobile devices. The in-house application avoids approximately €90,000 in annual costs for a comparable commercial solution.",
-      "Built a project management tool for digital initiatives using SharePoint lists, a native Teams app and automated Adaptive Cards to collect project updates.",
-      "Automate workflows across Teams, Planner and Outlook with Power Automate and create scripts to generate PowerPoint presentations.",
-      "Administer Power Platform, including connector DLP policies and security groups; provision and manage Azure resources.",
-      "Administer Copilot, Claude and OpenAI workspaces and build and manage agents in Copilot Studio.",
-      "Provide internal consulting on digital and AI projects: work with business departments to identify requirements, evaluate and select products, technologies and AI models, and implement solutions together.",
-      "Deliver practical training and coaching on AI and digital work, supporting colleagues with different levels of digital experience as they adopt new tools."
+      "Developing a Power Apps questionnaire and editor for a quality assurance team of around 30 people.",
+      "Automated progress updates for digital initiatives using SharePoint and Teams.",
+      "Administer Power Platform environments, connector policies and Azure resources using tools including Azure CLI.",
+      "Develop AI agents in Copilot Studio and train teams to use them in their daily work.",
+      "Built a Power Automate workflow that finds new RSS articles and uses a Copilot Studio agent to summarize and rank them by relevance."
     ],
     "technologies": [
-      "Power Apps (Canvas & Model-driven)",
-      "Power Automate",
-      "Power Platform",
-      "Copilot Studio",
-      "Azure",
-      "SharePoint",
-      "Microsoft Teams",
-      "Adaptive Cards",
-      "Planner",
-      "Outlook",
-      "Office Scripts",
-      "Microsoft 365 Copilot",
-      "Claude",
-      "OpenAI",
-      "DLP"
-    ],
-    "cvTechnologies": [
+      "Microsoft Power Platform",
       "Power Apps",
       "Power Automate",
       "Copilot Studio",
-      "Azure",
-      "SharePoint",
-      "Microsoft Teams",
-      "DLP"
+      "Azure CLI",
+      "SharePoint"
+    ],
+    "cvTechnologies": [
+      "Microsoft Power Platform",
+      "Power Apps",
+      "Power Automate",
+      "Copilot Studio",
+      "Azure CLI",
+      "SharePoint"
+    ],
+    "id": "lvb",
+    "cvBulletIds": [
+      "assessment",
+      "initiatives",
+      "administration",
+      "training",
+      "monitoring"
+    ],
+    "cvDefaultBulletIds": [
+      "assessment",
+      "monitoring"
     ]
   },
   {
     "company": "Raumdeuter GbR",
-    "position": "Co-Founder, Technical Lead (Early Stage)",
+    "position": "Co-Founder & Technical Lead",
     "location": "Leipzig, Germany",
     "startDate": "2024-11",
     "endDate": "2025-12",
     "current": false,
     "cvInclude": true,
-    "description": "Building an AI-driven communication and engagement platform for members and fans of clubs and associations to enable participation and engagement — a way to voice your opinion. I led the technical development: from conceptualization and architecture to implementation of the product as a customer-deployed MVP with the help of a 4-person development team and coordinated external IT partners.",
-    "achievementsShort": [
-      "Delivered a customer-deployed MVP 0 → 1 in under 12 months on a €30k budget, targeting capital-efficient scale.",
-      "Led product ideation workshops to align vision and problem-solution fit.",
-      "Architected {{ml}}/NLP pipelines (RAG, sentiment, topic clustering) as core AI/{{ml}} solution capabilities.",
-      "Owned infrastructure and DevOps delivery, cutting release friction and improving onboarding for interns, contractors, and external partners."
-    ],
+    "description": "I led engineering for a four-person development team building a platform that helps sports clubs make sense of fan feedback.",
     "achievements": [
-      "Given an ambiguous initial problem configuration, I led the product ideation workshops to align team vision and product-solution fit roadmap.",
-      "Built engagement platform from 0 → 1 in less than 12 months on a €30k budget (likely resulting in approx. EUR 1.5M post-money valuation).",
-      "Owned software architecture of the SaaS: Designed {{microservices}} utilizing {{docker}} {{containerization}} ({{distroless}}, {{multistage-build}}) using robust and easily expandable {{service-mesh}} patterns to ensure fast scalability and prevent expensive rebuilding 'prototype slug' later on.",
-      "Stabilized the frontend delivery pipeline: configured and optimized {{nextjs}} builds in a multi-workspace monorepo, and ensured reproducible builds across environments to lower time spent and costs per dev on platform issues.",
-      "Established {{devex}}/{{devops}}: {{cicd}}, {{linting}} and {{pre-commit-hooks}}, logging and testing across {{nextjs}} and Python services, cutting release friction and significantly improving onboarding speed for new hires.",
-      "Owned system administration and networking: Microsoft tenant administration, {{ssl}}/{{dns}} management and {{nginx}} routing configuration for domains and services.",
-      "Developed {{ml}} and (agentic) NLP pipelines in Python: {{semantic-chunking}} + {{rag}} vectorization using {{qdrant}}, {{sentiment-analysis}}, {{topic-clustering}} and content summarization as analysis services and core value contributor to our customers.",
-      "Established {{gdpr}}-compliant data privacy and {{privacy-by-design}} practices to address jurisdictional circumstances and obtain a valuable quality label.",
-      "Owned end-to-end technical delivery and coordinated interns, contractors, and external partners; partnered closely with the frontend lead."
+      "Took the product from concept to a football club pilot in under 12 months on a €30,000 development budget.",
+      "Ran workshops to turn questions from clubs into product requirements.",
+      "Wrote the Python backend for semantic search and topic clustering before I began using AI coding assistants.",
+      "Migrated service interfaces from FastAPI to gRPC for code generation and configured networking for ten Docker containers in development."
     ],
     "technologies": [
-      "Docker",
-      "Docker Compose",
       "Python",
-      "Bash",
-      "SpaCy",
-      "pytest",
       "FastAPI",
       "gRPC",
-      "Protocol Buffers",
-      "JavaScript",
-      "TypeScript",
-      "Next.js",
-      "React",
       "Qdrant",
-      "RAG",
-      "MongoDB",
-      "MariaDB",
-      "SQL",
-      "LLMs",
-      "NLP",
-      "Machine Learning",
-      "nginx",
-      "Linux",
+      "Docker",
       "CI/CD",
-      "GitHub",
-      "Docker Hub",
-      "git"
+      "MariaDB"
     ],
     "cvTechnologies": [
-      "Docker",
-      "CI/CD",
-      "Bash",
       "Python",
-      "NLP",
-      "Machine Learning",
-      "LLMs",
-      "SpaCy",
       "FastAPI",
       "gRPC",
       "Qdrant",
-      "RAG"
-    ]
+      "Docker",
+      "CI/CD",
+      "MariaDB"
+    ],
+    "id": "raumdeuter",
+    "cvBulletIds": [
+      "mvp",
+      "workshops",
+      "nlp",
+      "devops"
+    ],
+    "cvDefaultBulletIds": [
+      "mvp",
+      "nlp",
+      "devops"
+    ],
+    "cvDescription": "Technical lead for a four-person team developing software for sports clubs."
   },
   {
     "company": "Rahn Education (Private School)",
@@ -130,57 +100,61 @@
     "endDate": "2023-06",
     "current": false,
     "cvInclude": true,
-    "description": "Responsible for the supervision of talented pupils (groups of 4 to 8)",
+    "description": "Taught mathematics to groups of four to eight pupils.",
     "achievements": [
       "Prepared customized university-level material to challenge and spark interest in mathematics.",
-      "Initiated a pupil-led lecture series about Artificial Intelligence and its use cases.",
+      "Started a pupil-led lecture series on artificial intelligence.",
       "Taught basic principles of the mathematics behind 3D printing and coding."
     ],
-    "technologies": [
-      "MS Teams",
-      "PowerPoint",
-      "Algebra",
-      "gcode"
+    "technologies": [],
+    "cvTechnologies": [],
+    "id": "rahn",
+    "cvBulletIds": [
+      "math",
+      "lectures",
+      "printing"
     ],
-    "cvTechnologies": [
-      "PowerPoint",
-      "Algebra"
-    ]
+    "cvDefaultBulletIds": [
+      "lectures"
+    ],
+    "cvDescription": "Taught mathematics to groups of four to eight pupils."
   },
   {
     "company": "Child and Adolescent Psychiatry, Philipps University Marburg",
-    "position": "Student Assistant",
+    "position": "Student Research Assistant · Statistical Modelling",
     "location": "Marburg, Germany",
     "startDate": "2019-05",
     "endDate": "2021-01",
     "current": false,
     "cvInclude": true,
-    "description": "Responsible for the validation and reproduction of earlier results of research as well as for programming {{ml}} algorithms in R to solve classification problems in the field of {{asd}} diagnosis.",
+    "description": "I was responsible for the statistical analysis and modelling in a clinical research collaboration. Psychologists and physicians contributed the clinical expertise.",
     "achievements": [
-      "Hyperparameter tuning for decision trees/random forests improved diagnostic performance by ~10–15 percentage points; results supported 3 peer‑reviewed publications (~70 citations).",
-      "Worked in a highly interdisciplinary manner with psychologists and medical doctors to understand the clinical background and implications of the data + explain the statistical methods to non-data scientists.",
-      "Commended for a reliable way of conveying statistical content; invited to stay on as a scientific researcher."
+      "Selected and implemented random forests in R for five age groups with partially overlapping questionnaires.",
+      "Advised researchers on potential bias in subgroup analyses. My work contributed to three peer-reviewed papers.",
+      "Invited to continue the collaboration as a researcher."
     ],
     "technologies": [
-      "Statistics",
       "R",
-      "ggplot2",
-      "tidyverse",
-      "Markdown",
-      "HTML",
-      "Machine Learning",
-      "Decision Trees",
       "Random Forests",
-      "Interdisciplinary Collaboration"
+      "Decision Trees",
+      "ggplot2"
     ],
     "cvTechnologies": [
-      "Statistics",
-      "Machine Learning",
+      "R",
       "Random Forests",
       "Decision Trees",
-      "R",
-      "ggplot2",
-      "tidyverse"
+      "ggplot2"
+    ],
+    "id": "psychiatry",
+    "cvBulletIds": [
+      "models",
+      "collaboration",
+      "communication"
+    ],
+    "cvDescription": "I was responsible for statistical analysis, implementation and model evaluation.",
+    "cvDefaultBulletIds": [
+      "models",
+      "collaboration"
     ]
   },
   {
@@ -194,33 +168,29 @@
     "pageBreakBefore": true,
     "description": "As a Data Analyst intern at Westphalia DataLab GmbH, I worked on a medical-diagnostics project combining 3D imaging and clinical data; developed and improved an experiment-tracking R/Shiny frontend and performed clinical-data analysis with Python and R.",
     "achievements": [
-      "Enhanced experiment‑tracking R/Shiny frontend accessing data in {{mongodb}} and SQL to improve researcher workflow.",
+      "Improved an R Shiny interface for tracking experiments across MongoDB and PostgreSQL.",
       "Analyzed 3D imaging + clinical datasets in Python/R to surface diagnostic insights.",
       "Internship evaluation rated performance as outstanding."
     ],
     "technologies": [
       "Python",
-      "PyTorch",
-      "Convolutional Neural Networks",
-      "R",
-      "data.table",
-      "tidyverse",
       "R Shiny",
       "MongoDB",
-      "PostgreSQL",
-      "SQL",
-      "Git"
+      "PostgreSQL"
     ],
     "cvTechnologies": [
       "Python",
-      "R",
       "R Shiny",
-      "tidyverse",
-      "data.table",
-      "PyTorch",
-      "Convolutional Neural Networks",
-      "MongoDB"
-    ]
+      "MongoDB",
+      "PostgreSQL"
+    ],
+    "id": "westphalia",
+    "cvBulletIds": [
+      "tracking",
+      "imaging",
+      "rating"
+    ],
+    "cvDescription": "Developed research software for medical imaging."
   },
   {
     "company": "Red Bull Germany GmbH",
@@ -241,7 +211,11 @@
       "MS Office",
       "Creativity"
     ],
-    "cvTechnologies": [
+    "cvTechnologies": [],
+    "id": "red-bull-marketing",
+    "cvBulletIds": [
+      "portfolio",
+      "support"
     ]
   },
   {
@@ -264,7 +238,12 @@
       "MS Office",
       "Adobe Photoshop"
     ],
-    "cvTechnologies": [
+    "cvTechnologies": [],
+    "id": "red-bull-student",
+    "cvBulletIds": [
+      "brand",
+      "events",
+      "campus"
     ]
   },
   {
@@ -284,7 +263,11 @@
       "Excel",
       "MS Office"
     ],
-    "cvTechnologies": [
+    "cvTechnologies": [],
+    "id": "goodgame",
+    "cvBulletIds": [
+      "hr",
+      "operations"
     ]
   }
 ]

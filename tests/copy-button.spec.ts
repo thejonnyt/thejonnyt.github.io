@@ -66,6 +66,9 @@ test.describe('CV JSON copy buttons', () => {
     expect(json.meta?.language).toBe('en');
     expect(json.profile?.name).toBeTruthy();
     expect(Array.isArray(json.experience)).toBeTruthy();
+    expect(JSON.stringify(json)).not.toMatch(/autocoverletter|autism|adhd|adhs|\basd\b|\bados\b|65%|82%/i);
+    expect(json.papers).toHaveLength(3);
+    expect(JSON.stringify(json.experience)).toContain('Azure CLI');
     expect(json.skills?.totalCount).toBeGreaterThan(0);
     expect(Array.isArray(json.skills?.order)).toBeTruthy();
     expect(json.skills?.order?.length).toBeGreaterThan(0);
@@ -95,6 +98,9 @@ test.describe('CV JSON copy buttons', () => {
     expect(json.meta?.language).toBe('de');
     expect(json.profile?.name).toBeTruthy();
     expect(Array.isArray(json.experience)).toBeTruthy();
+    expect(JSON.stringify(json)).not.toMatch(/autocoverletter|autism|adhd|adhs|\basd\b|\bados\b|65%|82%/i);
+    expect(json.papers).toHaveLength(3);
+    expect(JSON.stringify(json.experience)).toContain('Azure CLI');
     expect(json.skills?.totalCount).toBeGreaterThan(0);
   });
 

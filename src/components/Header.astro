@@ -23,9 +23,9 @@ const { cvSource } = Astro.props;
           {isGerman ? (
             <>
               <li>
-                <a href="#about" data-section="about" aria-label="Über mich">
-                  <span class="nav-label full">Über mich</span>
-                  <span class="nav-label short" aria-hidden="true">About</span>
+                <a href="#projects" data-section="projects" aria-label="Projekte">
+                  <span class="nav-label full">Projekte</span>
+                  <span class="nav-label short" aria-hidden="true">Projekte</span>
                 </a>
                 <div class="section-indicator"></div>
               </li>
@@ -37,16 +37,16 @@ const { cvSource } = Astro.props;
                 <div class="section-indicator"></div>
               </li>
               <li>
-                <a href="#projects" data-section="projects" aria-label="Projekte">
-                  <span class="nav-label full">Projekte</span>
-                  <span class="nav-label short" aria-hidden="true">Projekte</span>
+                <a href="#education" data-section="education" aria-label="Ausbildung">
+                  <span class="nav-label full">Ausbildung</span>
+                  <span class="nav-label short" aria-hidden="true">Edu</span>
                 </a>
                 <div class="section-indicator"></div>
               </li>
               <li>
-                <a href="#education" data-section="education" aria-label="Ausbildung">
-                  <span class="nav-label full">Ausbildung</span>
-                  <span class="nav-label short" aria-hidden="true">Edu</span>
+                <a href="#about" data-section="about" aria-label="Über mich">
+                  <span class="nav-label full">Über mich</span>
+                  <span class="nav-label short" aria-hidden="true">About</span>
                 </a>
                 <div class="section-indicator"></div>
               </li>
@@ -61,9 +61,9 @@ const { cvSource } = Astro.props;
           ) : (
             <>
               <li>
-                <a href="#about" data-section="about" aria-label="About">
-                  <span class="nav-label full">About</span>
-                  <span class="nav-label short" aria-hidden="true">About</span>
+                <a href="#projects" data-section="projects" aria-label="Projects">
+                  <span class="nav-label full">Projects</span>
+                  <span class="nav-label short" aria-hidden="true">Prjcts</span>
                 </a>
                 <div class="section-indicator"></div>
               </li>
@@ -75,16 +75,16 @@ const { cvSource } = Astro.props;
                 <div class="section-indicator"></div>
               </li>
               <li>
-                <a href="#projects" data-section="projects" aria-label="Projects">
-                  <span class="nav-label full">Projects</span>
-                  <span class="nav-label short" aria-hidden="true">Prjcts</span>
+                <a href="#education" data-section="education" aria-label="Education">
+                  <span class="nav-label full">Education</span>
+                  <span class="nav-label short" aria-hidden="true">Edu</span>
                 </a>
                 <div class="section-indicator"></div>
               </li>
               <li>
-                <a href="#education" data-section="education" aria-label="Education">
-                  <span class="nav-label full">Education</span>
-                  <span class="nav-label short" aria-hidden="true">Edu</span>
+                <a href="#about" data-section="about" aria-label="About">
+                  <span class="nav-label full">About</span>
+                  <span class="nav-label short" aria-hidden="true">About</span>
                 </a>
                 <div class="section-indicator"></div>
               </li>
@@ -319,6 +319,10 @@ const { cvSource } = Astro.props;
     .nav-label.short {
       display: inline;
     }
+  }
+  @media (max-width: 360px) {
+    .header-wrapper { padding-inline: 8px; }
+    .nav-links { gap: 5px; font-size: .75rem; }
   }
 </style>
 

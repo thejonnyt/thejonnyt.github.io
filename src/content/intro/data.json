@@ -1,21 +1,34 @@
 {
   "name": "Johannes Michael Tauscher",
-  "title": "Applied Machine Learning Engineer – Industrial AI & Scientific Software",
-  "tagline": "Building mathematically grounded software that turns data, models, and optimization into measurable improvements in real-world systems.",
+  "title": "Data Scientist & Software Engineer",
+  "tagline": "I like problems where understanding the system matters as much as writing the software.",
   "location": "Leipzig, Germany",
   "email": "j-tauscher@hotmail.com",
   "linkedin": "https://linkedin.com/in/johannes-tauscher",
   "github": "https://github.com/thejonnyt",
   "website": "https://thejonnyt.github.io",
   "bio": [
-    "Hi! My name is Johannes. I'm an applied machine learning engineer and technical generalist focused on mathematically demanding software for real-world systems.",
-    "I enjoy working end-to-end: from framing the right question and exploring data to implementing algorithms, evaluating models, and shipping reliable systems.",
-    "I'm especially interested in problems where data, models, and algorithms create transparent and measurable improvements.",
-    "I prefer Linux-first environments and open-source tools. For me, AI is an engineering tool, not an end in itself.",
-    "One of my many interests is the AI revolution: {{llm}}s, the surrounding software, and the infrastructure that makes intelligence scale. Not only witnessing but helping shape these developments drives me every day!",
-    "Knowledge is one of the most exciting and important things out there to me. I find the potential of AI to democratize knowledge and lower access barriers for everyone genuinely inspiring.",
-    "I balance screen time with hands-on work (e.g., catering gigs), teach myself piano and Japanese for fun, and give pro bono stats tutoring because knowledge should be shared.",
-    "I'm looking for roles where I can combine machine learning, mathematics, and software engineering to improve physical, industrial, or scientific systems. If that sounds like your team, feel free to reach out!"
+    "I started out in marketing. A question about how to predict the success of films led me to compare classification methods for my first bachelor’s thesis. I went on to study data science in Marburg and Leipzig.",
+    "In Marburg I worked with questionnaires that differed across age groups. I kept coming back to one question. When a model picks up a pattern, how much comes from the way we measured it? That question draws me to scientific software and sensor data.",
+    "I work primarily on Linux and use AI coding tools in my development workflow today. Outside work I tutor statistics, learn Japanese and play piano.",
+    "A few friends and I ran a pop-up restaurant in Hamburg. One evening we served a three-course meal to 100 people."
   ],
-  "cvSummary": "Applied Machine Learning Engineer and Data Scientist grounded in statistics, optimization, and software engineering. Builds reliable ML and data systems end-to-end for industrial, physical, and scientific applications."
+  "cvSummary": "I led the statistical analysis behind three peer-reviewed papers and wrote the Python backend for a sports technology startup. I want to develop scientific software that helps explain how physical systems behave.",
+  "highlights": [
+    {
+      "value": "3",
+      "label": "peer-reviewed papers based on my statistical analyses",
+      "target": "publications"
+    },
+    {
+      "value": "< 12 months",
+      "label": "from concept to a football club pilot on a €30,000 budget",
+      "target": "projects"
+    },
+    {
+      "value": "5 age groups",
+      "label": "with partially overlapping questionnaires in my statistical research",
+      "target": "experience"
+    }
+  ]
 }

@@ -28,7 +28,7 @@ function buildSkillsSummary(skillsDatabase: any) {
   }
 
   const skills = skillsDatabase?.skills || {};
-  const items = Object.entries(skills).map(([name, skill]: any) => {
+  const items = Object.entries(skills).filter(([, skill]: any) => skill.featured).map(([name, skill]: any) => {
     const years = typeof skill.yearsOfExperience === 'number' ? skill.yearsOfExperience : null;
     return {
       name,
@@ -77,7 +77,7 @@ function buildSkillsSummary(skillsDatabase: any) {
 
 function buildMachineCv(source: CvSource) {
   const papers = (source.publications || []).map((paper: any) => ({
-    title: paper.title,
+    year: paper.year,
     citations: typeof paper.citations === 'number' ? paper.citations : null
   }));
 
@@ -102,7 +102,7 @@ function buildMachineCv(source: CvSource) {
     awards: source.awards || [],
     skills: buildSkillsSummary(source.skillsDatabase),
     meta: {
-      version: '1.1',
+      version: '1.2',
       generatedAt: new Date().toISOString(),
       format: 'machine-readable-cv-json',
       language: source.language || 'en',

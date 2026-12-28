@@ -4,8 +4,8 @@
 
 #cv-header(
   "Johannes Michael Tauscher",
-  "Data Scientist – Applied AI & Production Systems",
-  summary: "Data Scientist and Applied AI Engineer grounded in statistics, focussed on process automation and optimization, building reliable ML/LLM systems from framing to production.",
+  "Data Scientist & Software Engineer",
+  summary: "I led the statistical analysis behind three peer-reviewed papers and wrote the Python backend for a sports technology startup. I want to develop scientific software that helps explain how physical systems behave.",
   email: "j-tauscher@hotmail.com",
   linkedin: link("https://linkedin.com/in/johannes-tauscher")[linkedin.com/in/johannes-tauscher],
   github: link("https://github.com/thejonnyt")[github.com/thejonnyt],
@@ -15,18 +15,30 @@
 #section("Professional Experience")
 
 #entry(
-  "Co-Founder, Technical Lead (Early Stage)",
+  "Specialist Data & Innovation · Digital Strategy",
+  "Leipziger Verkehrsbetriebe (LVB)",
+  "Leipzig, Germany",
+  format-date("2026-05", "", current: true),
+  description: [I build applications and automate workflows for public transport teams.],
+  achievements: (
+    [Developing a Power Apps questionnaire and editor for a quality assurance team of around 30 people.],
+    [Built a Power Automate workflow that finds new RSS articles and uses a Copilot Studio agent to summarize and rank them by relevance.],
+  ),
+  technologies: ("Microsoft Power Platform", "Power Apps", "Power Automate", "Copilot Studio", "Azure CLI", "SharePoint"),
+)
+
+#entry(
+  "Co-Founder & Technical Lead",
   "Raumdeuter GbR",
   "Leipzig, Germany",
   format-date("2024-11", "2025-12", current: false),
-  description: [Building an AI-driven communication and engagement platform for members and fans of clubs and associations to enable participation and engagement — a way to voice your opinion. I led the technical development: from conceptualization and architecture to implementation of the product as a customer-deployed MVP with the help of a 4-person development team and coordinated external IT partners.],
+  description: [Technical lead for a four-person team developing software for sports clubs.],
   achievements: (
-    [Delivered a customer-deployed MVP 0 → 1 in under 12 months on a €30k budget, targeting capital-efficient scale.],
-    [Led product ideation workshops to align vision and problem-solution fit.],
-    [Architected Machine Learning/NLP pipelines (RAG, sentiment, topic clustering) as core AI/Machine Learning solution capabilities.],
-    [Owned infrastructure and DevOps delivery, cutting release friction and improving onboarding for interns, contractors, and external partners.],
+    [Took the product from concept to a football club pilot in under 12 months on a €30,000 development budget.],
+    [Wrote the Python backend for semantic search and topic clustering before I began using AI coding assistants.],
+    [Migrated service interfaces from FastAPI to gRPC for code generation and configured networking for ten Docker containers in development.],
   ),
-  technologies: ("Docker", "CI/CD", "Bash", "Python", "NLP", "Machine Learning", "LLMs", "SpaCy", "FastAPI", "gRPC", "Qdrant", "RAG"),
+  technologies: ("Python", "FastAPI", "gRPC", "Qdrant", "Docker", "CI/CD", "MariaDB"),
 )
 
 #entry(
@@ -34,27 +46,23 @@
   "Rahn Education (Private School)",
   "Leipzig, Germany",
   format-date("2022-11", "2023-06", current: false),
-  description: [Responsible for the supervision of talented pupils (groups of 4 to 8)],
+  description: [Taught mathematics to groups of four to eight pupils.],
   achievements: (
-    [Prepared customized university-level material to challenge and spark interest in mathematics.],
-    [Initiated a pupil-led lecture series about Artificial Intelligence and its use cases.],
-    [Taught basic principles of the mathematics behind 3D printing and coding.],
+    [Started a pupil-led lecture series on artificial intelligence.],
   ),
-  technologies: ("PowerPoint", "Algebra"),
 )
 
 #entry(
-  "Student Assistant",
+  "Student Research Assistant · Statistical Modelling",
   "Child and Adolescent Psychiatry, Philipps University Marburg",
   "Marburg, Germany",
   format-date("2019-05", "2021-01", current: false),
-  description: [Responsible for the validation and reproduction of earlier results of research as well as for programming Machine Learning algorithms in R to solve classification problems in the field of ASD diagnosis.],
+  description: [I was responsible for statistical analysis, implementation and model evaluation.],
   achievements: (
-    [Hyperparameter tuning for decision trees/random forests improved diagnostic performance by ~10–15 percentage points; results supported 3 peer‑reviewed publications (~70 citations).],
-    [Worked in a highly interdisciplinary manner with psychologists and medical doctors to understand the clinical background and implications of the data + explain the statistical methods to non-data scientists.],
-    [Commended for a reliable way of conveying statistical content; invited to stay on as a scientific researcher.],
+    [Selected and implemented random forests in R for five age groups with partially overlapping questionnaires.],
+    [Advised researchers on potential bias in subgroup analyses. My work contributed to three peer-reviewed papers.],
   ),
-  technologies: ("Statistics", "Machine Learning", "Random Forests", "Decision Trees", "R", "ggplot2", "tidyverse"),
+  technologies: ("R", "Random Forests", "Decision Trees", "ggplot2"),
 )
 
 #pagebreak()
@@ -63,13 +71,12 @@
   "Westphalia DataLab GmbH",
   "Münster, Germany",
   format-date("2019-08", "2019-10", current: false),
-  description: [As a Data Analyst intern at Westphalia DataLab GmbH, I worked on a medical-diagnostics project combining 3D imaging and clinical data; developed and improved an experiment-tracking R/Shiny frontend and performed clinical-data analysis with Python and R.],
+  description: [Developed research software for medical imaging.],
   achievements: (
-    [Enhanced experiment‑tracking R/Shiny frontend accessing data in MongoDB and SQL to improve researcher workflow.],
+    [Improved an R Shiny interface for tracking experiments across MongoDB and PostgreSQL.],
     [Analyzed 3D imaging + clinical datasets in Python/R to surface diagnostic insights.],
-    [Internship evaluation rated performance as outstanding.],
   ),
-  technologies: ("Python", "R", "R Shiny", "tidyverse", "data.table", "PyTorch", "Convolutional Neural Networks", "MongoDB"),
+  technologies: ("Python", "R Shiny", "MongoDB", "PostgreSQL"),
 )
 
 #section("Education")
@@ -92,7 +99,6 @@
   format-date("2017-10", "2021-03"),
   highlights: (
     [Bachelor's Thesis (1.7): Multidimensional Data Exploration and Visualization of Membrane Proteins Attributes.],
-    [Curriculum focuses on mathematics, statistics, computer science and programming.],
   ),
 )
 
@@ -103,16 +109,16 @@
   format-date("2012-03", "2017-10"),
   highlights: (
     [Bachelor's Thesis (1.7): Use of Linear Discriminant Analysis as an alternative to tree analysis - methodological evaluation and exemplary implementation using a survey on the success of movies.],
-    [Curriculum focuses on marketing, engineering and business administration.],
   ),
 )
 
+#section("Research")
+3 peer-reviewed papers on clinical classification and statistical evaluation. #link("https://thejonnyt.github.io/#publications")[Publication list and DOIs]
 #section("Technical Skills")
 
 #skills-section((
-  ("Programming Languages", ("Python", "Bash", "R", "Java", "JavaScript", "TypeScript", "SQL",)),
-  ("Analysis, ML & AI", ("LLMs", "NLP", "Machine Learning", "R Shiny", "SPSS", "Statistics", "SpaCy", "RAG", "Algebra", "Decision Trees", "Random Forests", "PyTorch", "pandas", "NumPy", "scikit-learn", "SentencePiece", "OpenNMT-py", "Convolutional Neural Networks", "matplotlib", "ggplot2", "tidyverse", "data.table",)),
-  ("Backend & DevOps", ("noSQL", "Docker", "gRPC", "MongoDB", "MariaDB", "PostgreSQL", "Qdrant", "nginx", "CI/CD", "FastAPI", "Docker Compose",)),
-  ("Web & Creative", ("Next.js", "React", "Adobe Photoshop", "HTML", "CSS",)),
-  ("Tools & Systems", ("Linux", "Markdown", "git", "GitHub", LaTeX, "Excel", "PowerPoint", "MS Office", "MS Teams", "Miro", "VSCode", "pytest", "Protocol Buffers", "Docker Hub", "gcode",)),
+  ("Programming Languages", ("Python", "Bash", "R", "SQL",)),
+  ("Analysis, ML & AI", ("NLP", "Statistics", "RAG", "PyTorch", "scikit-learn",)),
+  ("Backend & DevOps", ("Docker", "gRPC", "PostgreSQL", "Qdrant", "CI/CD", "FastAPI",)),
+  ("Tools & Systems", ("Linux", "git",)),
 ))

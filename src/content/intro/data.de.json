@@ -1,21 +1,34 @@
 {
   "name": "Johannes Michael Tauscher",
-  "title": "Applied Machine Learning Engineer – Industrial AI & Scientific Software",
-  "tagline": "Ich entwickle mathematisch fundierte Software, die Daten, Modelle und Optimierung in messbare Verbesserungen realer Systeme übersetzt.",
+  "title": "Data Scientist & Softwareentwickler",
+  "tagline": "Mich interessieren Probleme, bei denen ich das System genauso gut verstehen muss wie den Code.",
   "location": "Leipzig, Deutschland",
   "email": "j-tauscher@hotmail.com",
   "linkedin": "https://linkedin.com/in/johannes-tauscher",
   "github": "https://github.com/thejonnyt",
   "website": "https://thejonnyt.github.io",
   "bio": [
-    "Hi! Ich heiße Johannes. Ich bin Applied Machine Learning Engineer und technischer Generalist mit Fokus auf mathematisch anspruchsvolle Software für reale Systeme.",
-    "Ich arbeite gern end-to-end: von der richtigen Fragestellung und Datenexploration über die Implementierung von Algorithmen und Evaluation von Modellen bis zum zuverlässigen produktiven System.",
-    "Besonders interessieren mich Aufgaben, bei denen Daten, Modelle und Algorithmen nachvollziehbare und messbare Verbesserungen schaffen.",
-    "Ich bevorzuge Linux-first-Umgebungen und Open-Source-Werkzeuge. KI ist für mich ein Engineering-Werkzeug, kein Selbstzweck.",
-    "Eines meiner vielen Interessen ist die KI-Revolution: {{llm}}s, die Software darum und die Infrastruktur, die Intelligenz skalierbar macht. Diese Entwicklungen nicht nur mitzuerleben, sondern mitzugestalten, treibt mich täglich an!",
-    "Wissen ist für mich eines der spannendsten und wichtigsten Dinge überhaupt. Dass KI Wissen demokratisiert und Zugangsbarrieren für alle senkt, finde ich großartig.",
-    "Ich gleiche Bildschirmzeit mit praktischer Arbeit aus (z. B. Catering-Jobs), bringe mir zum Spaß Klavier und Japanisch bei und gebe pro bono Statistik-Nachhilfe, weil Wissen geteilt werden sollte.",
-    "Ich suche Rollen, in denen ich Machine Learning, Mathematik und Software Engineering verbinden kann, um physische, industrielle oder wissenschaftliche Systeme zu verbessern. Wenn das nach deinem Team klingt, melde dich gern!"
+    "Im Marketingstudium wollte ich wissen, wie sich der Erfolg eines Films vorhersagen lässt. Für meine erste Bachelorarbeit verglich ich dafür Klassifikationsverfahren. Anschließend studierte ich Data Science in Marburg und Leipzig.",
+    "In Marburg habe ich mit Fragebögen gearbeitet, die je nach Altersgruppe unterschiedlich waren. Dabei beschäftigte mich eine Frage immer wieder. Wie viel von einem Muster in den Daten geht auf die Messung selbst zurück? Deshalb interessieren mich wissenschaftliche Software und Sensordaten.",
+    "Ich arbeite am liebsten unter Linux und nutze heute auch KI beim Programmieren. In meiner Freizeit gebe ich ehrenamtlich Statistiknachhilfe, lerne Japanisch und spiele Klavier.",
+    "Mit Freunden habe ich in Hamburg ein Pop-up-Restaurant betrieben. An einem Abend haben wir für 100 Gäste drei Gänge gekocht."
   ],
-  "cvSummary": "Data Scientist (M.Sc.) mit Erfahrung in der ML-Forschung. Entwickelte Software für Fanbefragungen und Auswertungen, die mit einem regionalen Fußballverein getestet wurde. Arbeitet sich schnell in neue Themen ein und verbindet nachvollziehbare Datenanalysen mit Softwareentwicklung in Python auf Linux-Systemen."
+  "cvSummary": "Ich verantwortete die statistischen Analysen für drei Fachpublikationen und entwickelte das Python-Backend eines Sporttechnologie-Startups. Ich möchte wissenschaftliche Software entwickeln, mit der sich das Verhalten physischer Systeme untersuchen lässt.",
+  "highlights": [
+    {
+      "value": "3",
+      "label": "Fachpublikationen mit Peer-Review auf Basis meiner Analysen",
+      "target": "publications"
+    },
+    {
+      "value": "< 12 Monate",
+      "label": "von der Idee zum Pilotbetrieb im Fußballverein mit 30.000 € Budget",
+      "target": "projects"
+    },
+    {
+      "value": "5 Altersgruppen",
+      "label": "mit teilweise unterschiedlichen Fragebögen in meiner statistischen Forschung",
+      "target": "experience"
+    }
+  ]
 }
