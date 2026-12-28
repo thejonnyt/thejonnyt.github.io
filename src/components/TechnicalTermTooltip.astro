@@ -1,12 +1,17 @@
 ---
-/**
- * TechnicalTermTooltip - Global tooltip component for technical terms
- * This component should be included once per page, typically in the layout
- */
-import glossaryData from '../content/glossary.json';
+import { glossary } from '../utils/glossary';
 
-// Make glossary data available to client-side JS
-const glossaryJson = JSON.stringify(glossaryData);
+interface Props {
+  ids: string[];
+}
+
+const terms = Astro.props.ids.map(id => {
+  const entry = glossary.get(id);
+  if (!entry) throw new Error(`Unknown glossary ID: ${id}`);
+  const { term, definition, links } = entry;
+  return { id, term, definition, links };
+});
+const glossaryJson = JSON.stringify({ terms });
 ---
 
 <!-- Tooltip container (hidden by default, positioned by JS) -->

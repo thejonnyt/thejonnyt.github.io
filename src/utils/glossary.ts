@@ -22,7 +22,7 @@ export function parseTerms(text: string): string {
   // Match {{termId}} pattern
   const termPattern = /\{\{([a-z0-9-]+)\}\}/g;
 
-  return text.replace(termPattern, (match, termId) => {
+  return escapeHtml(text).replace(termPattern, (_, termId) => {
     const term = glossary.get(termId);
 
     if (!term) {
@@ -32,7 +32,7 @@ export function parseTerms(text: string): string {
     }
 
     // Return a span with data attributes for the tooltip
-    return `<span class="tech-term" data-term-id="${termId}" data-term-name="${escapeHtml(term.term)}">${escapeHtml(term.term)}</span>`;
+    return `<span class="tech-term" data-term-id="${termId}">${escapeHtml(term.term)}</span>`;
   });
 }
 
@@ -50,9 +50,7 @@ function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (m) => map[m]);
 }
 
-/**
- * Get term details by ID
- */
-export function getTerm(termId: string): GlossaryTerm | undefined {
-  return glossary.get(termId);
+export function collectTermIds(content: unknown): string[] {
+  const matches = JSON.stringify(content).matchAll(/\{\{([a-z0-9-]+)\}\}/g);
+  return [...new Set(Array.from(matches, match => match[1]))];
 }

@@ -1,46 +1,37 @@
 ---
 
-import Icon from "./Icon.astro";
-interface PlaylistItem {
-  src: string;
-  title: string;
-}
+import Icon from './Icon.astro';
 
 interface Props {
-  items: PlaylistItem[];
-  defaultIndex?: number;
-  showPlaylist?: boolean;
+  src: string;
+  title?: string;
+  variant?: 'podcast' | 'summary';
 }
 
-const { items, defaultIndex = 0, showPlaylist = false } = Astro.props as Props;
-const initialItem = items?.[defaultIndex] ?? items?.[0];
+const { src, title = 'Podcast', variant = 'podcast' } = Astro.props;
+const mimeType = src.endsWith('.m4a') ? 'audio/mp4' : 'audio/mpeg';
+const speeds = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 ---
 
-{initialItem ? (
-<div class="audio-playlist-player-wrapper" data-default-index={defaultIndex}>
+<div data-audio-player={variant} data-src={src}>
   <!-- Main Audio Player -->
   <div class="audio-player-container">
     <div class="audio-player-header">
       <Icon name="headphones" class="icon" ariaHidden="true" />
-      <span class="track-title">{initialItem.title}</span>
+      <span>{title}</span>
     </div>
 
     <div class="custom-audio-player">
       <audio preload="none" crossorigin="anonymous" class="hidden-audio">
-        <source src={initialItem.src} type="audio/mpeg" />
+        <source src={src} type={mimeType} />
         Your browser does not support the audio element.
       </audio>
+      <a class="playback-fallback" hidden href={src} download>{title} ↓</a>
 
       <div class="player-controls">
-        <button class="skip-btn prev-btn" aria-label="Previous track">
-          <Icon name="skip-back" class="icon" ariaHidden="true" />
-        </button>
         <button class="play-pause-btn" aria-label="Play/Pause">
           <Icon name="play" class="icon play-icon" ariaHidden="true" />
           <Icon name="pause" class="icon pause-icon" ariaHidden="true" style="display: none;" />
-        </button>
-        <button class="skip-btn next-btn" aria-label="Next track">
-          <Icon name="skip-forward" class="icon" ariaHidden="true" />
         </button>
 
         <div class="time-display">
@@ -80,31 +71,12 @@ const initialItem = items?.[defaultIndex] ?? items?.[0];
             <span class="speed-value">1×</span>
           </button>
           <div class="speed-menu" style="display: none;">
-            <button data-speed="0.5">0.5×</button>
-            <button data-speed="0.75">0.75×</button>
-            <button data-speed="1" class="active">1×</button>
-            <button data-speed="1.25">1.25×</button>
-            <button data-speed="1.5">1.5×</button>
-            <button data-speed="1.75">1.75×</button>
-            <button data-speed="2">2×</button>
+            {speeds.map(speed => (
+            <button data-speed={speed} class:list={{ active: speed === 1 }}>{speed}×</button>
+          ))}
           </div>
         </div>
       </div>
-    </div>
-
-    <div class={`playlist-panel${showPlaylist ? '' : ' is-hidden'}`} role="list">
-      {items.map((item, index) => (
-        <button
-          class={`playlist-item${index === defaultIndex ? ' is-active' : ''}`}
-          type="button"
-          data-index={index}
-          data-src={item.src}
-          data-title={item.title}
-          role="listitem"
-        >
-          <span class="playlist-title">{item.title}</span>
-        </button>
-      ))}
     </div>
   </div>
 
@@ -117,7 +89,7 @@ const initialItem = items?.[defaultIndex] ?? items?.[0];
       </button>
 
       <div class="mini-info">
-        <span class="mini-title">{initialItem.title}</span>
+        <span class="mini-title">{title}</span>
         <span class="mini-time">0:00 / 0:00</span>
       </div>
 
@@ -154,13 +126,9 @@ const initialItem = items?.[defaultIndex] ?? items?.[0];
           <span class="mini-speed-value">1×</span>
         </button>
         <div class="mini-speed-menu" style="display: none;">
-          <button data-speed="0.5">0.5×</button>
-          <button data-speed="0.75">0.75×</button>
-          <button data-speed="1" class="active">1×</button>
-          <button data-speed="1.25">1.25×</button>
-          <button data-speed="1.5">1.5×</button>
-          <button data-speed="1.75">1.75×</button>
-          <button data-speed="2">2×</button>
+          {speeds.map(speed => (
+            <button data-speed={speed} class:list={{ active: speed === 1 }}>{speed}×</button>
+          ))}
         </div>
       </div>
 
@@ -189,7 +157,6 @@ const initialItem = items?.[defaultIndex] ?? items?.[0];
     </button>
   </div>
 </div>
-) : null}
 
 <style>
   .hidden-audio {
@@ -239,26 +206,6 @@ const initialItem = items?.[defaultIndex] ?? items?.[0];
     flex-wrap: wrap;
   }
 
-  .skip-btn {
-    background: transparent;
-    border: 1px solid var(--color-border);
-    border-radius: 50%;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    color: var(--color-text-secondary);
-    transition: border-color var(--transition-normal), color var(--transition-normal);
-    flex-shrink: 0;
-  }
-
-  .skip-btn:hover {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
-  }
-
   .play-pause-btn {
     background: var(--color-accent);
     color: white;
@@ -292,47 +239,6 @@ const initialItem = items?.[defaultIndex] ?? items?.[0];
   .play-pause-btn .pause-icon {
     display: none;
   }
-
-  .playlist-panel {
-    margin-top: var(--space-md);
-    display: grid;
-    gap: var(--space-xs);
-  }
-
-  .playlist-panel.is-hidden {
-    display: none;
-  }
-
-  .playlist-item {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    padding: var(--space-sm);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    background: transparent;
-    color: inherit;
-    text-align: left;
-    cursor: pointer;
-    transition: border-color var(--transition-normal), background-color var(--transition-normal);
-  }
-
-  .playlist-item:hover {
-    border-color: var(--color-accent);
-    background: rgba(0, 0, 0, 0.03);
-  }
-
-  .playlist-item.is-active {
-    border-color: var(--color-accent);
-    background: rgba(0, 0, 0, 0.06);
-  }
-
-  .playlist-title {
-    font-weight: 600;
-    color: var(--color-text-primary);
-  }
-
 
   .time-display {
     display: flex;
@@ -954,4 +860,4 @@ const initialItem = items?.[defaultIndex] ?? items?.[0];
   }
 </style>
 
-<script>import '../scripts/audio-playlist-player.ts';</script>
+<script>import '../scripts/audio-player.ts';</script>

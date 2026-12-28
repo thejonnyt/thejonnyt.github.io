@@ -98,21 +98,7 @@ function initHomeInteractions(): void {
         audioSummaryTrigger.setAttribute('aria-expanded', 'true');
       }
 
-      let attempts = 0;
-      const maxAttempts = 20;
-      const interval = window.setInterval(() => {
-        attempts += 1;
-        const playButton = audioSummaryPlayer.querySelector('.play-pause-btn') as HTMLButtonElement | null;
-        if (
-          playButton
-          && audioSummaryPlayer.querySelector('.audio-summary-player-wrapper')?.getAttribute('data-initialized') === 'true'
-        ) {
-          playButton.click();
-          window.clearInterval(interval);
-        } else if (attempts >= maxAttempts) {
-          window.clearInterval(interval);
-        }
-      }, 100);
+      audioSummaryPlayer.querySelector<HTMLButtonElement>('.play-pause-btn')?.click();
     });
   }
 

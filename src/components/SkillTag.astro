@@ -1,102 +1,51 @@
 ---
-
-import skillsDatabase from '../content/skillsDatabase.json';
-
-// SkillTag - Displays a skill tag with hover tooltip showing metadata
+import { skillDetails } from '../utils/skills';
 
 interface Props {
   skillName: string;
-  showTooltip?: boolean;
-  showStars?: boolean;
+  instanceId: string;
 }
 
-const { skillName, showTooltip = true, showStars = false } = Astro.props;
-
-interface SkillData {
-  category: string;
-  level: string;
-  yearsOfExperience: number;
-  description?: string;
-  usedIn?: string[];
-  featured?: boolean;
-}
-
-const skills = skillsDatabase.skills as Record<string, SkillData>;
-
-// Look up skill in database (case-insensitive)
-const skillKey = Object.keys(skills).find(
-  key => key.toLowerCase() === skillName.toLowerCase()
-);
-const skillData = skillKey ? skills[skillKey] : null;
-
-// Category to color mapping (consolidated to categories)
-const categoryColors: Record<string, string> = {
-  'Programming Languages': '#3b82f6', // blue
-  'Databases': '#8b5cf6', // purple
-  'Backend & DevOps': '#f59e0b', // amber
-  'Analysis, Machine Learning & AI': '#10b981', // emerald
-  'Microsoft': '#0078d4',
-  'Tools & Systems': '#64748b', // slate
-  'Web & Creative': '#ec4899', // fuchsia
-  'Business & Strategy': '#84cc16', // lime
-  'Data Analysis': '#14b8a6', // teal
-}; 
-
-const categoryColor = skillData ? categoryColors[skillData.category] || '#6366f1' : '#6366f1';
-
-// Convert level to stars
-const levelToStars: Record<string, number> = {
-  'beginner': 1,
-  'competent': 2,
-  'proficient': 3,
-  'expert': 4,
-  'wizard': 5
-};
-
-const stars = skillData ? levelToStars[skillData.level] || 0 : 0;
-const tooltipId = (showTooltip && skillData)
-  ? `skill-tooltip-${skillName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'item'}`
-  : undefined;
+const { skillName, instanceId } = Astro.props;
+const skillData = skillDetails(skillName);
+const { level, years, stars, color } = skillData;
+const tooltipId = `skill-tooltip-${instanceId}`;
 ---
 
-<span
+<div
   class="skill-tag"
   data-skill={skillName}
-  data-has-meta={skillData ? 'true' : 'false'}
-  data-category-color={categoryColor}
-  style={`border-color: ${categoryColor};`}
-  tabindex={showTooltip && skillData ? 0 : undefined}
+  style={`border-color: ${color};`}
+  tabindex="0"
   aria-describedby={tooltipId}
 >
   <span class="skill-name">{skillName}</span>
-  {showTooltip && skillData && (
-    <span class="skill-tooltip" id={tooltipId} role="tooltip">
-      <div class="tooltip-header">
-        <span class="tooltip-category">{skillData.category}</span>
-        {stars > 0 && (
-          <span class="tooltip-stars" aria-label={`${Math.min(stars, 4)} out of 4 stars`}>
-            {Array.from({ length: 4 }).map((_, i) => (
-              <span class={i < Math.min(stars, 4) ? 'star filled' : 'star'}>★</span>
-            ))}
-          </span>
-        )}
+  <div class="skill-tooltip" id={tooltipId} role="tooltip">
+    <div class="tooltip-header">
+      <span class="tooltip-category">{skillData.category}</span>
+      {stars > 0 && (
+        <span class="tooltip-stars" aria-label={`${stars} out of 4 stars`}>
+          {Array.from({ length: 4 }).map((_, i) => (
+            <span class={i < stars ? 'star filled' : 'star'}>★</span>
+          ))}
+        </span>
+      )}
+    </div>
+    {level && <span class="tooltip-level">{level}</span>}
+    {years !== undefined && <span class="tooltip-experience">{years === 1 ? '1 year of experience' : `${years}+ years of experience`}</span>}
+    {skillData.description && (
+      <span class="tooltip-description">{skillData.description}</span>
+    )}
+    {skillData.usedIn && skillData.usedIn.length > 0 && (
+      <div class="tooltip-used-in">
+        <strong>Used in:</strong>
+        <ul>
+          {skillData.usedIn.map((exp: string) => <li>{exp}</li>)}
+        </ul>
       </div>
-      <span class="tooltip-level">{skillData.level}</span>
-      <span class="tooltip-experience">{skillData.yearsOfExperience === 1 ? '1 year of experience' : `${skillData.yearsOfExperience}+ years of experience`}</span>
-      {skillData.description && (
-        <span class="tooltip-description">{skillData.description}</span>
-      )}
-      {skillData.usedIn && skillData.usedIn.length > 0 && (
-        <div class="tooltip-used-in">
-          <strong>Used in:</strong>
-          <ul>
-            {skillData.usedIn.map((exp: string) => <li>{exp}</li>)}
-          </ul>
-        </div>
-      )}
-    </span>
-  )}
-</span>
+    )}
+  </div>
+</div>
 
 <style>
   .skill-tag {
@@ -125,10 +74,6 @@ const tooltipId = (showTooltip && skillData)
   .skill-tag:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
-  }
-
-  .skill-tag[data-has-meta="false"] {
-    cursor: default;
   }
 
   .skill-name {

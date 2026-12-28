@@ -7,7 +7,10 @@
     "build": "node tests/check-content.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test:e2e": "playwright test"
+    "check": "astro check",
+    "test:cv": "bash Lebenslauf/build-cv.sh && python3 tests/check-cv.py",
+    "test:e2e": "npm run build && playwright test",
+    "verify": "npm run test:cv && npm run check && npm run test:e2e"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.6",

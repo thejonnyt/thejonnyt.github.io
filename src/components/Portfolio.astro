@@ -1,0 +1,200 @@
+---
+import type { Language } from '../utils/language';
+import { getPortfolio, labels } from '../utils/portfolio';
+import { collectTermIds } from '../utils/glossary';
+import profileImage from '../assets/profile.jpg';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Hero from './sections/Hero.astro';
+import CareerHighlights from './CareerHighlights.astro';
+import Projects from './sections/Projects.astro';
+import Timeline from './sections/Timeline.astro';
+import Publications from './sections/Publications.astro';
+import Awards from './sections/Awards.astro';
+import SkillList from './SkillList.astro';
+import TermText from './TermText.astro';
+import AudioSummaryPlayer from './AudioSummaryPlayer.astro';
+import Icon from './Icon.astro';
+import LinkedInBadge from './LinkedInBadge.astro';
+import MagneticContactCarousel from './MagneticContactCarousel.astro';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = labels[lang];
+const cvSource = getPortfolio(lang);
+const { profile, projects, publications, programs, awards, skillsDatabase } = cvSource;
+
+// Preserve category order, then list the most experienced skills in each group first.
+const categories = new Map<string, { name: string; years: number }[]>();
+for (const [name, skill] of Object.entries(skillsDatabase.skills)) {
+  if (!('featured' in skill && skill.featured)) continue;
+  const group = categories.get(skill.category) ?? [];
+  group.push({ name, years: skill.yearsOfExperience });
+  categories.set(skill.category, group);
+}
+const skills = [...categories.values()].flatMap(group =>
+  group.sort((a, b) => b.years - a.years).map(skill => skill.name)
+);
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${profile.name} - ${t.title}`}
+  jobTitle={profile.title}
+  description={profile.tagline}
+  glossaryIds={collectTermIds(cvSource)}
+>
+  <Header cvSource={cvSource} />
+  <main
+    id="main-content"
+    class="container"
+    role="main"
+    data-home-interactions
+    data-bio-more={t.readMore}
+    data-bio-less={t.readLess}
+    data-video-title-default={t.video}
+  >
+    <Hero profile={profile} lang={lang} />
+    <CareerHighlights items={profile.highlights} />
+    <Projects projects={projects} lang={lang} />
+    <Timeline kind="experience" portfolio={cvSource} />
+    <Publications publications={publications} lang={lang} />
+    <Timeline kind="education" portfolio={cvSource} />
+
+    <section id="skills" class="section" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">{t.skills}</h2>
+      <SkillList group="skills" skills={skills} />
+    </section>
+
+    <Awards programs={programs} awards={awards} lang={lang} />
+
+    <!-- About Section -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <h2 id="about-heading">{t.about}</h2>
+      <div class="bio-expandable">
+        <div class="bio-preview">
+          <TermText text={profile.bio[0]} as="p" />
+        </div>
+        {profile.bio.length > 1 && (
+          <div class="bio-full" id="bio-full-content" style="display: none;">
+            {profile.bio.slice(1).map((paragraph: string) => (
+              <TermText text={paragraph} as="p" />
+            ))}
+          </div>
+        )}
+        {profile.bio.length > 1 && (
+          <button class="bio-toggle" aria-expanded="false" aria-controls="bio-full-content">
+            <span class="toggle-text">{t.readMore}</span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        )}
+      </div>
+    </section>
+
+    <!-- Audio Summary Section -->
+    <section id="audio-summary" class="section" aria-labelledby="audio-summary-heading">
+      <div class="audio-summary-header">
+        <button class="audio-summary-trigger play-pause-btn" type="button" aria-expanded="false" aria-controls="audio-summary-player" aria-label={t.playSummary}>
+          <Icon name="play" class="icon play-icon" ariaHidden="true" />
+          <Icon name="pause" class="icon pause-icon" ariaHidden="true" style="display: none;" />
+        </button>
+        <h3 id="audio-summary-heading">{t.audioSummary}</h3>
+      </div>
+      <p>{t.summaryIntro}</p>
+      <div id="audio-summary-player" class="audio-summary-player" hidden>
+        <AudioSummaryPlayer />
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">{t.contact}</h2>
+      <p>{t.contactIntro}</p>
+
+      <div class="linkedin-badge-wrapper">
+        <LinkedInBadge
+          name={profile.name}
+          title={profile.title}
+          location={profile.location}
+          profileUrl={profile.linkedin}
+          imageSrc={profileImage}
+          ctaLabel={t.linkedIn}
+          ariaLabel={`${t.linkedInProfile(profile.name)} (${t.newTab})`}
+        />
+      </div>
+
+      <MagneticContactCarousel email={profile.email} language={lang} />
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .bio-expandable {
+    position: relative;
+  }
+
+  .bio-preview {
+    margin-bottom: var(--space-md);
+  }
+
+  .bio-full {
+    animation: slideDown 0.3s ease-out;
+  }
+
+  .bio-toggle {
+    background: transparent;
+    border: none;
+    color: var(--color-accent);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) 0;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color var(--transition-fast);
+    margin-top: var(--space-sm);
+    font-family: inherit;
+  }
+
+  .bio-toggle:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .bio-toggle .chevron {
+    transition: transform var(--transition-normal);
+    flex-shrink: 0;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .contact-section {
+    text-align: center;
+  }
+
+  .linkedin-badge-wrapper {
+    margin: var(--space-xl) auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+</style>
+
+<script>import '../scripts/home-interactions.ts';</script>

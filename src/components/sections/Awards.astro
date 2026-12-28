@@ -1,0 +1,101 @@
+---
+import { labels, type Portfolio } from '../../utils/portfolio';
+import TermText from '../TermText.astro';
+
+interface Props {
+  programs: Portfolio['programs'];
+  awards: Portfolio['awards'];
+  lang: Portfolio['language'];
+}
+
+const { programs, awards, lang } = Astro.props;
+const t = labels[lang];
+const groups = [
+  { title: t.programs, items: programs },
+  { title: t.awards, items: awards }
+].filter(group => group.items.length > 0);
+---
+
+{groups.length > 0 && (
+  <section id="awards" class="section" aria-labelledby="awards-heading">
+    <h2 id="awards-heading">{t.programsAndAwards}</h2>
+    {groups.map(({ title, items }) => (
+      <div class="award-group">
+        <h3 class="award-group-title">{title}</h3>
+        {items.map(item => (
+          <div class="award-item">
+            <div class="award-header">
+              <h4>{item.title}</h4>
+              {item.year && <p class="text-muted award-year">{item.year}</p>}
+            </div>
+            <p class="text-muted award-meta">
+              {item.organization}
+              {item.location && <span> · {item.location}</span>}
+            </p>
+            {item.description && <TermText text={item.description} as="p" />}
+            {item.achievements?.length > 0 && (
+              <ul>
+                {item.achievements.map((achievement: string) => (
+                  <TermText text={achievement} as="li" />
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+    ))}
+  </section>
+)}
+
+<style>
+  .award-item {
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .award-item:last-child {
+    border-bottom: none;
+  }
+
+  .award-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xs);
+  }
+
+  .award-header h4 {
+    margin-bottom: 0;
+  }
+
+  .award-year {
+    white-space: nowrap;
+    font-size: 0.9rem;
+  }
+
+  .award-meta {
+    margin-bottom: var(--space-sm);
+  }
+
+  .award-group-title {
+    margin-bottom: var(--space-md);
+    font-size: 1.1rem;
+  }
+
+  .award-group + .award-group {
+    margin-top: var(--space-xl);
+  }
+
+  @media (max-width: 640px) {
+    .award-header {
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .award-year {
+      white-space: normal;
+    }
+  }
+</style>

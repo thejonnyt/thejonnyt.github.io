@@ -1,214 +1,137 @@
-import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { test, expect, type Page } from './browser';
+import { readFileSync } from 'node:fs';
+import type { Portfolio } from '../src/utils/portfolio';
+import type { Language } from '../src/utils/language';
+
+function readSection<T>(section: string, language: Language): T {
+  const name = language === 'en' ? 'data.json' : 'data.de.json';
+  return JSON.parse(readFileSync(`src/content/${section}/${name}`, 'utf8'));
+}
+
+function expectedContent(language: Language) {
+  const misc = readSection<{
+    programs: Portfolio['programs'];
+    awards: Portfolio['awards'];
+    'Freelance & Pro Bono': Portfolio['freelance'];
+  }>('misc', language);
+  return {
+    profile: readSection<Portfolio['profile']>('intro', language),
+    experience: readSection<Portfolio['experience']>('experience', language),
+    publications: readSection<Portfolio['publications']>('publications', language),
+    skillsDatabase: JSON.parse(readFileSync('src/content/skillsDatabase.json', 'utf8')) as Portfolio['skillsDatabase'],
+    programs: misc.programs,
+    awards: misc.awards,
+    freelance: misc['Freelance & Pro Bono']
+  };
+}
 
 declare global {
   interface Window {
-    __clipboardValue?: string;
+    __clipboardWrites: string[];
   }
 }
 
-const analyticsErrorPatterns = [
-  'cloudflareinsights.com/cdn-cgi/rum',
-  'static.cloudflareinsights.com/beacon.min.js',
-  'Failed to load resource: net::ERR_FAILED'
-];
-
-function isIgnorableError(message: string) {
-  return analyticsErrorPatterns.some(pattern => message.includes(pattern));
-}
-
-async function installClipboardStub(page: any) {
+async function installClipboardStub(page: Page) {
   await page.addInitScript(() => {
-    window.__clipboardValue = '';
-
-    const clipboard = {
-      writeText: async (text: string) => {
-        window.__clipboardValue = text;
-      },
-      readText: async () => window.__clipboardValue || ''
-    };
-
+    window.__clipboardWrites = [];
     Object.defineProperty(navigator, 'clipboard', {
-      value: clipboard,
+      value: {
+        writeText: async (text: string) => { window.__clipboardWrites.push(text); }
+      },
       configurable: true
     });
   });
 }
 
-async function readClipboardJson(page: any) {
-  const clipboardText = await page.evaluate(() => {
-    return window.__clipboardValue || '';
-  });
-  return JSON.parse(clipboardText);
+async function copyFrom(page: Page, selector: string) {
+  await page.evaluate(() => { window.__clipboardWrites = []; });
+  await page.locator(selector).click();
+  const writes = await page.evaluate(() => window.__clipboardWrites);
+  expect(writes).toHaveLength(1);
+  return JSON.parse(writes[0]);
 }
 
-test.describe('CV JSON copy buttons', () => {
-  test('header copy button writes JSON on EN', async ({ page }) => {
+const header = '#header-cv-copy-resume-btn';
+const carousel = '[data-magnetic-carousel] [data-card="copy"]';
+const footer = '#footer-cv-copy-resume-btn';
+const mobile = { width: 390, height: 844 };
+
+for (const language of ['en', 'de'] as const) {
+  const path = language === 'en' ? '/' : '/de/';
+  test(`all copy buttons export the same detailed ${language} CV`, async ({ page }) => {
     await installClipboardStub(page);
-    const pageErrors: string[] = [];
-    page.on('pageerror', error => pageErrors.push(error.message));
-    page.on('console', msg => {
-      if (msg.type() === 'error') {
-        const message = msg.text();
-        if (!isIgnorableError(message)) {
-          pageErrors.push(message);
-        }
-      }
-    });
-    await page.goto('/');
+    await page.goto(path);
+    await expect(page.locator('#cv-json')).toHaveCount(1);
 
-    const copyBtn = page.locator('#header-cv-copy-resume-btn');
-    await expect(copyBtn).toBeVisible();
-    await copyBtn.click();
-
-    expect(pageErrors, `Page errors: ${pageErrors.join(' | ')}`).toEqual([]);
-    const json = await readClipboardJson(page);
-    expect(json.meta?.format).toBe('machine-readable-cv-json');
-    expect(json.meta?.language).toBe('en');
-    expect(json.profile?.name).toBeTruthy();
-    expect(Array.isArray(json.experience)).toBeTruthy();
-    expect(JSON.stringify(json)).not.toMatch(/autocoverletter|autism|adhd|adhs|\basd\b|\bados\b|65%|82%/i);
-    expect(json.papers).toHaveLength(3);
-    expect(JSON.stringify(json.experience)).toContain('Azure CLI');
-    expect(json.skills?.totalCount).toBeGreaterThan(0);
-    expect(Array.isArray(json.skills?.order)).toBeTruthy();
-    expect(json.skills?.order?.length).toBeGreaterThan(0);
+    const data = expectedContent(language);
+    const json = await copyFrom(page, header);
+    expect(json.meta).toMatchObject({ format: 'machine-readable-cv-json', language, version: '1.3' });
+    expect(json.profile.name).toBe(data.profile.name);
+    expect(json.profile.title).toBe(data.profile.title);
+    expect(json.experience).toHaveLength(data.experience.length);
+    for (const role of data.experience) {
+      expect(json.experience).toContainEqual(expect.objectContaining({
+        id: role.id, position: role.position, technologies: role.technologies,
+        achievements: role.achievements
+      }));
+    }
+    expect(json.papers).toEqual(data.publications.map(({ year, citations }) => ({ year, citations })));
+    expect(json.programs).toHaveLength(data.programs.length);
+    expect(json.awards).toHaveLength(data.awards.length);
+    expect(json.freelance).toHaveLength(data.freelance.length);
+    expect(JSON.stringify(json)).not.toMatch(/\{\{|autocoverletter|autism|adhd|adhs|\basd\b|\bados\b|65%|82%/i);
+    const expectedSkills = Object.entries(data.skillsDatabase.skills)
+      .map(([name, skill]) => `${name}(${skill.yearsOfExperience})`);
+    expect(json.skills.totalCount).toBe(expectedSkills.length);
+    expect(json.skills.order.flatMap((level: string) => json.skills[level]).sort()).toEqual(expectedSkills.sort());
+    expect(await copyFrom(page, carousel)).toEqual(json);
+    await page.setViewportSize(mobile);
+    expect(await copyFrom(page, footer)).toEqual(json);
   });
 
-  test('header copy button writes JSON on DE', async ({ page }) => {
-    await installClipboardStub(page);
-    const pageErrors: string[] = [];
-    page.on('pageerror', error => pageErrors.push(error.message));
-    page.on('console', msg => {
-      if (msg.type() === 'error') {
-        const message = msg.text();
-        if (!isIgnorableError(message)) {
-          pageErrors.push(message);
-        }
-      }
-    });
-    await page.goto('/de');
-
-    const copyBtn = page.locator('#header-cv-copy-resume-btn');
-    await expect(copyBtn).toBeVisible();
-    await copyBtn.click();
-
-    expect(pageErrors, `Page errors: ${pageErrors.join(' | ')}`).toEqual([]);
-    const json = await readClipboardJson(page);
-    expect(json.meta?.format).toBe('machine-readable-cv-json');
-    expect(json.meta?.language).toBe('de');
-    expect(json.profile?.name).toBeTruthy();
-    expect(Array.isArray(json.experience)).toBeTruthy();
-    expect(JSON.stringify(json)).not.toMatch(/autocoverletter|autism|adhd|adhs|\basd\b|\bados\b|65%|82%/i);
-    expect(json.papers).toHaveLength(3);
-    expect(JSON.stringify(json.experience)).toContain('Azure CLI');
-    expect(json.skills?.totalCount).toBeGreaterThan(0);
+  test(`all downloads at ${path} return the English PDF`, async ({ page }) => {
+    await page.goto(path);
+    const filename = 'Johannes_Tauscher_CV.pdf';
+    const expected = await readFile(`public/files/${filename}`);
+    expect(expected.subarray(0, 5).toString()).toBe('%PDF-');
+    for (const selector of ['#header-cv-download-pdf-btn', '[data-card="download"]', '#footer-cv-download-pdf-btn']) {
+      if (selector.startsWith('#footer')) await page.setViewportSize(mobile);
+      const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        page.locator(selector).click()
+      ]);
+      expect(download.suggestedFilename()).toBe(filename);
+      expect((await readFile(await download.path())).equals(expected)).toBe(true);
+    }
   });
+}
 
-  test('magnetic carousel copy button writes JSON', async ({ page }) => {
-    await installClipboardStub(page);
-    const pageErrors: string[] = [];
-    page.on('pageerror', error => pageErrors.push(error.message));
-    page.on('console', msg => {
-      if (msg.type() === 'error') {
-        const message = msg.text();
-        if (!isIgnorableError(message)) {
-          pageErrors.push(message);
-        }
-      }
-    });
-    await page.goto('/');
-
-    const copyCard = page.locator('[data-magnetic-carousel] [data-card="copy"]').first();
-    await copyCard.scrollIntoViewIfNeeded();
-    await expect(copyCard).toBeVisible();
-    await copyCard.click();
-
-    expect(pageErrors, `Page errors: ${pageErrors.join(' | ')}`).toEqual([]);
-    const json = await readClipboardJson(page);
-    expect(json.meta?.format).toBe('machine-readable-cv-json');
-    expect(json.profile?.name).toBeTruthy();
-  });
-
-  test('footer copy button writes JSON on mobile', async ({ page }) => {
-    await installClipboardStub(page);
-    const pageErrors: string[] = [];
-    page.on('pageerror', error => pageErrors.push(error.message));
-    page.on('console', msg => {
-      if (msg.type() === 'error') {
-        const message = msg.text();
-        if (!isIgnorableError(message)) {
-          pageErrors.push(message);
-        }
-      }
-    });
-    await page.setViewportSize({ width: 700, height: 900 });
-    await page.goto('/');
-
-    const footerCopyBtn = page.locator('#footer-cv-copy-resume-btn');
-    await footerCopyBtn.scrollIntoViewIfNeeded();
-    await expect(footerCopyBtn).toBeVisible();
-    await footerCopyBtn.click();
-
-    expect(pageErrors, `Page errors: ${pageErrors.join(' | ')}`).toEqual([]);
-    const json = await readClipboardJson(page);
-    expect(json.meta?.format).toBe('machine-readable-cv-json');
-    expect(json.profile?.name).toBeTruthy();
-  });
+test('copy follows language switches without stale data or duplicate actions', async ({ page }) => {
+  await installClipboardStub(page);
+  await page.goto('/');
+  for (const language of ['de', 'en'] as const) {
+    await page.locator(`.lang-switcher a[lang="${language}"]`).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+    const json = await copyFrom(page, header);
+    expect(json.meta.language).toBe(language);
+    expect(json.profile.title).toBe(expectedContent(language).profile.title);
+  }
 });
 
-test.describe('CV PDF download actions', () => {
-  test.use({ acceptDownloads: true });
-
-  test('header download button downloads PDF on EN', async ({ page }) => {
-    const pageErrors: string[] = [];
-    page.on('pageerror', error => pageErrors.push(error.message));
-    page.on('console', msg => {
-      if (msg.type() === 'error') {
-        const message = msg.text();
-        if (!isIgnorableError(message)) {
-          pageErrors.push(message);
-        }
-      }
-    });
-
-    await page.goto('/');
-
-    const downloadBtn = page.locator('#header-cv-download-pdf-btn');
-    await expect(downloadBtn).toBeVisible();
-
-    const [download] = await Promise.all([
-      page.waitForEvent('download'),
-      downloadBtn.click()
-    ]);
-
-    expect(pageErrors, `Page errors: ${pageErrors.join(' | ')}`).toEqual([]);
-    expect(download.suggestedFilename()).toBe('Johannes_Tauscher_CV.pdf');
+test('a blocked clipboard offers the same CV for manual copying', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: undefined });
   });
-
-  test('magnetic carousel download card downloads PDF', async ({ page }) => {
-    const pageErrors: string[] = [];
-    page.on('pageerror', error => pageErrors.push(error.message));
-    page.on('console', msg => {
-      if (msg.type() === 'error') {
-        const message = msg.text();
-        if (!isIgnorableError(message)) {
-          pageErrors.push(message);
-        }
-      }
-    });
-
-    await page.goto('/');
-
-    const downloadCard = page.locator('[data-magnetic-carousel] [data-card="download"]').first();
-    await downloadCard.scrollIntoViewIfNeeded();
-    await expect(downloadCard).toBeVisible();
-
-    const [download] = await Promise.all([
-      page.waitForEvent('download'),
-      downloadCard.click()
-    ]);
-
-    expect(pageErrors, `Page errors: ${pageErrors.join(' | ')}`).toEqual([]);
-    expect(download.suggestedFilename()).toBe('Johannes_Tauscher_CV.pdf');
-  });
+  await page.goto('/');
+  await page.locator(header).click();
+  const dialog = page.getByRole('dialog');
+  const field = dialog.getByRole('textbox');
+  await expect(field).toBeFocused();
+  const selected = await field.evaluate((el: HTMLTextAreaElement) =>
+    el.value.slice(el.selectionStart, el.selectionEnd)
+  );
+  expect(selected).toBe(await page.locator('#cv-json').textContent());
+  await dialog.getByRole('button').click();
+  await expect(dialog).toBeHidden();
 });

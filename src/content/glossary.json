@@ -5,7 +5,7 @@
       "term": "HHL",
       "shortDefinition": "HHL Leipzig Graduate School of Management looks back to a long tradition, deeply rooted in the region of Saxony while at the same time enjoying a highly international reputation. HHL is known for its mixture of innovative, international and individual approaches by students, staff, faculty and alumni.",
       "definition": "HHL Leipzig Graduate School of Management is a prestigious university with doctoral and habilitation rights and was the first private German Business School with AACSB accreditation. In addition, with more than 530 startups founded by HHL Alumni, our business school is the top address for entrepreneurship in Germany.",
-      "links": [{ "text": "HHL Homepage", "href": "www.hhl.de" }],
+      "links": [{ "text": "HHL Homepage", "href": "https://www.hhl.de" }],
       "category": "AI/ML"
     },
     {
@@ -680,13 +680,6 @@
       "term": "Docker Hub",
       "shortDefinition": "Hosted registry for Docker images",
       "definition": "Docker Hub is a hosted registry where container images can be stored, shared, and distributed.",
-      "category": "DevOps"
-    },
-    {
-      "id": "git",
-      "term": "Git",
-      "shortDefinition": "Distributed version control system",
-      "definition": "Git is a distributed version control system for tracking changes in code, managing branches, and collaborating across teams.",
       "category": "DevOps"
     },
     {

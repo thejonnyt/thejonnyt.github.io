@@ -128,11 +128,3 @@ export function initExperienceToggles(): void {
   const sections = document.querySelectorAll('section[data-experience]');
   sections.forEach((section) => initExperienceToggle(section as HTMLElement));
 }
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initExperienceToggles, { once: true });
-} else {
-  initExperienceToggles();
-}
-
-document.addEventListener('astro:after-swap', initExperienceToggles);

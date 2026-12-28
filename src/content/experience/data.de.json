@@ -166,7 +166,6 @@
     "endDate": "2019-10",
     "current": false,
     "cvInclude": true,
-    "pageBreakBefore": true,
     "description": "Als Data-Analyst-Praktikant bei Westphalia DataLab GmbH arbeitete ich an einem medizinischen Diagnostikprojekt, das 3D-Bildgebung und klinische Daten kombinierte; ich entwickelte und verbesserte ein Experiment-Tracking-R/Shiny-Frontend und führte klinische Datenanalysen mit Python und R durch.",
     "achievements": [
       "Eine R-Shiny-Oberfläche zur Nachverfolgung von Experimenten mit MongoDB und PostgreSQL verbessert.",

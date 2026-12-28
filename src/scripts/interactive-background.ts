@@ -14,8 +14,6 @@ const CONFIG = {
 };
 
 interface Point {
-  x: number;
-  y: number;
   baseX: number;
   baseY: number;
 }
@@ -37,14 +35,9 @@ class InteractiveBackground {
     this.reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     this.prefersReducedMotion = this.reducedMotionQuery.matches;
 
-    this.init();
+    this.resize();
     this.setupEventListeners();
     this.scheduleDraw();
-  }
-
-  private init(): void {
-    this.resize();
-    this.createGrid();
   }
 
   private resize(): void {
@@ -62,7 +55,7 @@ class InteractiveBackground {
       for (let col = 0; col <= cols; col++) {
         const x = col * CONFIG.gridSpacing;
         const y = row * CONFIG.gridSpacing;
-        this.points.push({ x, y, baseX: x, baseY: y });
+        this.points.push({ baseX: x, baseY: y });
       }
     }
   }
@@ -107,6 +100,7 @@ class InteractiveBackground {
     // Draw dots
     this.points.forEach(point => {
       const size = this.calculateDotSize(point);
+      if (size === 0) return;
 
       this.ctx.fillStyle = CONFIG.dotColor;
       this.ctx.globalAlpha = CONFIG.dotOpacity;
@@ -174,7 +168,7 @@ class InteractiveBackground {
   };
 
   public destroy(): void {
-    if (this.animationFrameId) {
+    if (this.animationFrameId !== null) {
       cancelAnimationFrame(this.animationFrameId);
     }
     window.removeEventListener('mousemove', this.handleMouseMove);
@@ -192,7 +186,8 @@ function initInteractiveBackground(): void {
   if (!canvas) return;
   if (canvas.dataset.initialized === 'true') return;
   canvas.dataset.initialized = 'true';
-  new InteractiveBackground(canvas);
+  const background = new InteractiveBackground(canvas);
+  document.addEventListener('astro:before-swap', () => background.destroy(), { once: true });
 }
 
 if (document.readyState === 'loading') {

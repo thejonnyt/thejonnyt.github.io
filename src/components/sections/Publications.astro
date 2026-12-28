@@ -1,0 +1,67 @@
+---
+import { labels, type Portfolio } from '../../utils/portfolio';
+import TermText from '../TermText.astro';
+
+interface Props {
+  publications: Portfolio['publications'];
+  lang: Portfolio['language'];
+}
+
+const { publications, lang } = Astro.props;
+const t = labels[lang];
+---
+
+{publications.length > 0 && (
+  <section id="publications" class="section" aria-labelledby="publications-heading">
+    <h2 id="publications-heading">{t.publications}</h2>
+    {publications.map((pub) => (
+      <div class="publication-item">
+        <TermText text={pub.title} as="h3" />
+        <p class="text-muted">
+          {pub.authors.join(', ')} • {pub.venue}, {pub.year}
+          {pub.citations && <span> • {pub.citations} {t.citations}</span>}
+        </p>
+        {pub.abstract && (
+          <details class="abstract-toggle">
+            <summary>
+              <span class="abstract-label">Abstract</span>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <TermText text={pub.abstract} as="p" class="abstract-content" />
+          </details>
+        )}
+        <div class="publication-links">
+          {Object.entries(pub.links).map(([key, url]) => (
+            <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${key.toUpperCase()} (${t.newTab})`}>
+              {key === 'doi' ? 'DOI' : key[0].toUpperCase() + key.slice(1)} →
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+)}
+
+<style>
+  .publication-item {
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .publication-item:last-child {
+    border-bottom: none;
+  }
+
+  .publication-item h3 {
+    margin-bottom: var(--space-xs);
+  }
+
+  .publication-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-top: var(--space-md);
+  }
+</style>

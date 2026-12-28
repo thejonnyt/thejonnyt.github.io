@@ -1,36 +1,7 @@
-import { test, expect, type Page } from '@playwright/test';
-
-const analyticsErrorPatterns = [
-  'cloudflareinsights.com/cdn-cgi/rum',
-  'static.cloudflareinsights.com/beacon.min.js',
-  'Failed to load resource: net::ERR_FAILED'
-];
-
-function isIgnorableError(message: string) {
-  return analyticsErrorPatterns.some(pattern => message.includes(pattern));
-}
-
-function trackPageErrors(page: Page) {
-  const errors: string[] = [];
-  page.on('pageerror', error => {
-    if (!isIgnorableError(error.message)) {
-      errors.push(error.message);
-    }
-  });
-  page.on('console', msg => {
-    if (msg.type() === 'error') {
-      const message = msg.text();
-      if (!isIgnorableError(message)) {
-        errors.push(message);
-      }
-    }
-  });
-  return errors;
-}
+import { test, expect } from './browser';
 
 test.describe('site smoke', () => {
   test('home page renders core sections', async ({ page }) => {
-    const pageErrors = trackPageErrors(page);
     await page.goto('/');
 
     await expect(page.getByRole('banner')).toBeVisible();
@@ -41,12 +12,9 @@ test.describe('site smoke', () => {
     await expect(page.locator('section#projects')).toBeVisible();
     await expect(page.locator('section#education')).toBeVisible();
     await expect(page.locator('section#contact')).toBeVisible();
-
-    expect(pageErrors, `Page errors: ${pageErrors.join(' | ')}`).toEqual([]);
   });
 
   test('header navigation and language switcher work', async ({ page }) => {
-    const pageErrors = trackPageErrors(page);
     await page.goto('/');
 
     const mainNavLinks = page.locator('nav[aria-label="Main navigation"] a[data-section]');
@@ -59,12 +27,9 @@ test.describe('site smoke', () => {
 
     const deNavLinks = page.locator('nav[aria-label="Hauptnavigation"] a[data-section]');
     await expect(deNavLinks).toHaveCount(5);
-
-    expect(pageErrors, `Page errors: ${pageErrors.join(' | ')}`).toEqual([]);
   });
 
   test('bio toggle expands and collapses', async ({ page }) => {
-    const pageErrors = trackPageErrors(page);
     await page.goto('/');
 
     const toggle = page.locator('.bio-toggle');
@@ -80,12 +45,9 @@ test.describe('site smoke', () => {
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(bioFull).toBeHidden();
-
-    expect(pageErrors, `Page errors: ${pageErrors.join(' | ')}`).toEqual([]);
   });
 
   test('experience toggle reveals hidden entries', async ({ page }) => {
-    const pageErrors = trackPageErrors(page);
     await page.goto('/');
 
     const toggle = page.locator('#experience-toggle');
@@ -97,12 +59,9 @@ test.describe('site smoke', () => {
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('.timeline-item[data-hidden="true"]')).toHaveCount(0);
-
-    expect(pageErrors, `Page errors: ${pageErrors.join(' | ')}`).toEqual([]);
   });
 
   test('audio summary reveal works', async ({ page }) => {
-    const pageErrors = trackPageErrors(page);
     await page.goto('/');
 
     const trigger = page.locator('.audio-summary-trigger');
@@ -114,20 +73,15 @@ test.describe('site smoke', () => {
     await trigger.click();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await expect(player).toBeVisible();
-
-    expect(pageErrors, `Page errors: ${pageErrors.join(' | ')}`).toEqual([]);
   });
 
   test('footer social links are present', async ({ page }) => {
-    const pageErrors = trackPageErrors(page);
     await page.goto('/');
 
     const footer = page.getByRole('contentinfo');
     await expect(footer).toBeVisible();
     await expect(footer.getByRole('link', { name: 'GitHub' })).toBeVisible();
     await expect(footer.getByRole('link', { name: 'LinkedIn' })).toBeVisible();
-
-    expect(pageErrors, `Page errors: ${pageErrors.join(' | ')}`).toEqual([]);
   });
 });
 
@@ -143,6 +97,42 @@ for (const path of ['/', '/de/']) {
       await expect(tooltip.locator('.star.filled')).toHaveCount(2);
       await expect(tooltip).toContainText('1 year of experience');
       await expect(tooltip).toContainText('Leipziger Verkehrsbetriebe (LVB)');
+    }
+  });
+}
+
+for (const path of ['/', '/de/']) {
+  test(`unique IDs, accessible tooltips and responsive layout at ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const issues = await page.evaluate(() => {
+      const ids = [...document.querySelectorAll('[id]')].map(element => element.id);
+      const issues = ids.filter((id, index) => ids.indexOf(id) !== index);
+      for (const attr of ['aria-controls', 'aria-labelledby', 'aria-describedby']) {
+        for (const element of document.querySelectorAll(`[${attr}]`)) {
+          for (const id of element.getAttribute(attr)!.split(/\s+/)) {
+            if (!document.getElementById(id)) issues.push(`${attr} missing ${id}`);
+          }
+        }
+      }
+      for (const tag of document.querySelectorAll('.skill-tag')) {
+        const id = tag.getAttribute('aria-describedby');
+        if (!id || tag.querySelector('[role="tooltip"]')?.id !== id) issues.push(tag.textContent ?? '');
+      }
+      for (const anchor of document.querySelectorAll('a[href^="#"]')) {
+        const id = anchor.getAttribute('href')!.slice(1);
+        if (!document.getElementById(id)) issues.push(`missing section ${id}`);
+      }
+      return issues;
+    });
+    expect(issues).toEqual([]);
+    const tag = page.locator('#skills .skill-tag').first();
+    await tag.focus();
+    await expect(tag.getByRole('tooltip')).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(tag.locator('.skill-tooltip')).toBeHidden();
+    for (const width of [320, 390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
   });
 }

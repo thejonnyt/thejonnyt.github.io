@@ -1,18 +1,10 @@
-import type { AudioState } from './audio-state';
-import {
-  clearState,
-  getActive,
-  loadState,
-  saveState,
-  setActive,
-  setState,
-} from './audio-state';
+import { loadPosition, savePosition } from './audio-state';
 
-function initPodcastPlayer() {
-  const wrapper = document.querySelector('.podcast-player-wrapper') as HTMLElement;
-  if (!wrapper) return;
-  if (wrapper.dataset.initialized === 'true') return;
-  wrapper.dataset.initialized = 'true';
+let activeAudio: HTMLAudioElement | null = null;
+
+function initAudioPlayer(wrapper: HTMLElement) {
+  const controller = new AbortController();
+  const { signal } = controller;
 
   const audio = wrapper.querySelector('.hidden-audio') as HTMLAudioElement;
   const mainContainer = wrapper.querySelector('.audio-player-container') as HTMLElement;
@@ -58,15 +50,9 @@ function initPodcastPlayer() {
   const minimizedExpandBtn = wrapper.querySelector('.minimized-expand-btn') as HTMLButtonElement;
   const minimizedCloseBtn = wrapper.querySelector('.minimized-close-btn') as HTMLButtonElement;
 
-  let isUserManuallyHidingMini = false;
-
-  const audioSrc =
-    wrapper.dataset.src ||
-    (audio.querySelector('source') as HTMLSourceElement | null)?.src ||
-    audio.currentSrc ||
-    audio.src;
-  // LocalStorage key for saving playback position
-  const storageKey = `podcast-position-${audioSrc}`;
+  // Keep the existing per-track keys so saved positions survive the migration.
+  const storageKey = `${wrapper.dataset.audioPlayer}-position-${wrapper.dataset.src}`;
+  const savePlaybackPosition = () => savePosition(storageKey, audio);
 
   // Format time helper
   function formatTime(seconds: number): string {
@@ -76,57 +62,33 @@ function initPodcastPlayer() {
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   }
 
-  function syncStateFromAudio(patch: Partial<AudioState> = {}) {
-    setState(audioSrc, {
-      currentTime: audio.currentTime,
-      duration: Number.isFinite(audio.duration) ? audio.duration : 0,
-      isPlaying: !audio.paused,
-      playbackRate: audio.playbackRate,
-      volume: audio.volume,
-      muted: audio.volume === 0,
-      ...patch,
-    });
-  }
-
-  function savePlaybackPosition() {
-    syncStateFromAudio();
-    saveState(audioSrc, storageKey);
-  }
-
-  window.addEventListener('audio:active', (event: Event) => {
-    const activeSrc = (event as CustomEvent).detail?.src as string | undefined;
-    if (!activeSrc || activeSrc === audioSrc) return;
-    audio.pause();
-    updatePlayPauseIcons(false);
-    miniPlayer.style.display = 'none';
-    minimizedPlayer.style.display = 'none';
-    isUserManuallyHidingMini = true;
-    syncStateFromAudio({ isPlaying: false, lastUserAction: 'pause' });
-  });
+  // The media play event does not bubble. Capture it to close other players.
+  document.addEventListener('play', (event) => {
+    if (event.target !== audio && event.target instanceof HTMLAudioElement) {
+      audio.pause();
+      miniPlayer.style.display = 'none';
+      minimizedPlayer.style.display = 'none';
+    }
+  }, { capture: true, signal });
 
   // Play/Pause functionality
-  function pauseOtherAudio() {
-    document.querySelectorAll('audio').forEach((other) => {
-      if (other !== audio) {
-        other.pause();
-      }
+  function togglePlayPause() {
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+    audio.play().catch((error: DOMException) => {
+      if (error.name !== 'AbortError') showDownload();
     });
   }
 
-  function togglePlayPause() {
-    if (audio.paused) {
-      pauseOtherAudio();
-      isUserManuallyHidingMini = false;
-      audio.play();
-      setActive(audioSrc);
-      updatePlayPauseIcons(true);
-      syncStateFromAudio({ isPlaying: true, lastUserAction: 'play' });
-    } else {
-      audio.pause();
-      updatePlayPauseIcons(false);
-      syncStateFromAudio({ isPlaying: false, lastUserAction: 'pause' });
-    }
+  // Unsupported <source> types may emit an error without rejecting play().
+  function showDownload() {
+    if (signal.aborted) return;
+    closePlayer();
+    wrapper.querySelector<HTMLElement>('.playback-fallback')!.hidden = false;
   }
+  audio.addEventListener('error', showDownload, { capture: true, signal });
 
   function updatePlayPauseIcons(isPlaying: boolean) {
     if (isPlaying) {
@@ -153,33 +115,27 @@ function initPodcastPlayer() {
   // Update time and progress
   audio.addEventListener('loadedmetadata', () => {
     durationEl.textContent = formatTime(audio.duration);
-    const savedState = loadState(audioSrc, storageKey);
-    if (savedState.currentTime > 5) {
-      audio.currentTime = savedState.currentTime;
-    }
-    if (savedState.playbackRate) {
-      setSpeed(savedState.playbackRate);
-    }
-    const restoredVolume = savedState.muted
-      ? 0
-      : Math.round((savedState.volume || 1) * 100);
-    updateVolume(restoredVolume);
+    const saved = loadPosition(storageKey);
+    if (!saved || saved.currentTime >= audio.duration - 5) return;
+    audio.currentTime = saved.currentTime;
+    setSpeed(saved.playbackRate);
+    updateVolume(saved.muted ? 0 : Math.round(saved.volume * 100));
   });
 
   // Auto-save playback position every 5 seconds
   let autoSaveInterval: number;
   audio.addEventListener('play', () => {
+    if (signal.aborted) return;
+    clearInterval(autoSaveInterval);
     autoSaveInterval = window.setInterval(savePlaybackPosition, 5000);
-    setActive(audioSrc);
+    activeAudio = audio;
     updatePlayPauseIcons(true);
-    syncStateFromAudio({ isPlaying: true, lastUserAction: 'play' });
   });
 
   audio.addEventListener('pause', () => {
     clearInterval(autoSaveInterval);
     updatePlayPauseIcons(false);
-    syncStateFromAudio({ isPlaying: false, lastUserAction: 'pause' });
-    saveState(audioSrc, storageKey);
+    savePlaybackPosition();
   });
 
   audio.addEventListener('timeupdate', () => {
@@ -195,16 +151,14 @@ function initPodcastPlayer() {
       progressBar.value = progress.toString();
       miniProgressBar.value = progress.toString();
     }
-
-    setState(audioSrc, { currentTime, duration });
   });
 
   // Seek functionality
   function seek(e: Event) {
     const target = e.target as HTMLInputElement;
+    if (!Number.isFinite(audio.duration)) return;
     const seekTime = (parseFloat(target.value) / 100) * audio.duration;
     audio.currentTime = seekTime;
-    syncStateFromAudio({ lastUserAction: 'seek' });
   }
 
   progressBar?.addEventListener('input', seek);
@@ -227,8 +181,6 @@ function initPodcastPlayer() {
       miniVolumeIcon.style.display = 'inline-block';
       miniMutedIcon.style.display = 'none';
     }
-
-    setState(audioSrc, { volume: audio.volume, muted: audio.volume === 0 });
   }
 
   volumeSlider?.addEventListener('input', (e) => {
@@ -266,8 +218,6 @@ function initPodcastPlayer() {
         btn.classList.add('active');
       }
     });
-
-    setState(audioSrc, { playbackRate: speed });
   }
 
   // Speed button toggle
@@ -299,30 +249,29 @@ function initPodcastPlayer() {
     if (!miniSpeedBtn?.contains(e.target as Node) && !miniSpeedMenu?.contains(e.target as Node)) {
       miniSpeedMenu.style.display = 'none';
     }
-  });
+  }, { signal });
 
   // Mini player visibility based on scroll
   let miniPlayerTimeout: number;
   const observer = new IntersectionObserver((entries) => {
+    if (signal.aborted) return;
     entries.forEach(entry => {
+      clearTimeout(miniPlayerTimeout);
       // Show mini player if main player is not visible and audio has been played
       if (
         !entry.isIntersecting &&
         (audio.currentTime > 0 || !audio.paused) &&
-        !isUserManuallyHidingMini &&
-        getActive() === audioSrc
+        activeAudio === audio
       ) {
-        clearTimeout(miniPlayerTimeout);
         // Only show mini player if minimized player is not visible
         if (minimizedPlayer.style.display !== 'flex') {
           miniPlayer.style.display = 'block';
         }
       } else if (entry.isIntersecting) {
-        // Hide both players when main player is visible and reset manual hiding flag
+        // Hide both players when main player is visible
         miniPlayerTimeout = window.setTimeout(() => {
           miniPlayer.style.display = 'none';
           minimizedPlayer.style.display = 'none';
-          isUserManuallyHidingMini = false;
         }, 300);
       }
     });
@@ -344,79 +293,41 @@ function initPodcastPlayer() {
     miniPlayer.style.display = 'block';
   });
 
-  // Close mini player button - Pause and hide (save position)
-  miniCloseBtn?.addEventListener('click', () => {
+  function closePlayer() {
+    clearInterval(autoSaveInterval);
     audio.pause();
-    syncStateFromAudio({ isPlaying: false, lastUserAction: 'stop' });
-    saveState(audioSrc, storageKey);
-    setActive(null);
+    savePlaybackPosition();
+    if (activeAudio === audio) activeAudio = null;
     updatePlayPauseIcons(false);
     miniPlayer.style.display = 'none';
     minimizedPlayer.style.display = 'none';
-    isUserManuallyHidingMini = true;
-  });
+  }
 
-  // Close minimized player button - Pause and hide (save position)
-  minimizedCloseBtn?.addEventListener('click', () => {
-    audio.pause();
-    syncStateFromAudio({ isPlaying: false, lastUserAction: 'stop' });
-    saveState(audioSrc, storageKey);
-    setActive(null);
-    updatePlayPauseIcons(false);
-    miniPlayer.style.display = 'none';
-    minimizedPlayer.style.display = 'none';
-    isUserManuallyHidingMini = true;
-  });
+  miniCloseBtn.addEventListener('click', closePlayer);
+  minimizedCloseBtn.addEventListener('click', closePlayer);
 
-  // Handle audio end - Clear saved position when podcast completes
-  audio.addEventListener('ended', () => {
-    clearState(audioSrc, storageKey);
-    syncStateFromAudio({ isPlaying: false, isCompleted: true, lastUserAction: 'ended' });
-    setActive(null);
-    updatePlayPauseIcons(false);
-    miniPlayer.style.display = 'none';
-    minimizedPlayer.style.display = 'none';
-  });
-
-  // Save position when page is about to unload
-  window.addEventListener('beforeunload', () => {
+  audio.addEventListener('ended', closePlayer);
+  window.addEventListener('pagehide', savePlaybackPosition, { signal });
+  document.addEventListener('astro:before-swap', () => {
+    controller.abort();
+    observer.disconnect();
+    clearTimeout(miniPlayerTimeout);
+    clearInterval(autoSaveInterval);
+    if (activeAudio === audio) activeAudio = null;
     if (!audio.paused) {
-      syncStateFromAudio();
-      saveState(audioSrc, storageKey);
+      audio.pause();
+      savePlaybackPosition();
     }
-  });
+  }, { once: true });
 
-  // Initialize play/pause icons to show play by default
   updatePlayPauseIcons(false);
 }
 
-function initPodcastWhenVisible() {
-  const wrapper = document.querySelector('.podcast-player-wrapper') as HTMLElement | null;
-  if (!wrapper || wrapper.dataset.initialized === 'true') return;
-
-  if (!('IntersectionObserver' in window)) {
-    initPodcastPlayer();
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const isVisible = entries.some((entry) => entry.isIntersecting);
-      if (isVisible) {
-        observer.disconnect();
-        initPodcastPlayer();
-      }
-    },
-    { rootMargin: '200px 0px' }
-  );
-
-  observer.observe(wrapper);
+// Bind controls immediately so play() runs during the click that reveals the
+// summary. preload="none" keeps both media files off the network until playback.
+function initAudioPlayers() {
+  document.querySelectorAll<HTMLElement>('[data-audio-player]').forEach(initAudioPlayer);
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initPodcastWhenVisible, { once: true });
-} else {
-  initPodcastWhenVisible();
-}
-
-document.addEventListener('astro:after-swap', initPodcastWhenVisible);
+initAudioPlayers();
+document.addEventListener('astro:after-swap', initAudioPlayers);

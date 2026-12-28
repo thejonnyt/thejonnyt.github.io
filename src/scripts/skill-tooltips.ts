@@ -31,7 +31,7 @@ function positionTooltip(tag: Element): void {
 }
 
 function initSkillTooltips(): void {
-  const skillTags = document.querySelectorAll('.skill-tag[data-has-meta="true"]');
+  const skillTags = document.querySelectorAll('.skill-tag[aria-describedby]');
   skillTags.forEach(tag => {
     // Use 'pointerenter' for better compatibility with various devices
     tag.addEventListener('pointerenter', () => positionTooltip(tag));

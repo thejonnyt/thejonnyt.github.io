@@ -10,7 +10,10 @@
 - `npm run dev` starts the Astro dev server at `http://localhost:4321` with hot reload.
 - `npm run build` builds the static site into `dist/`.
 - `npm run preview` serves the production build locally for verification.
-- `npx astro check` runs Astro/TypeScript diagnostics.
+- `npm run check` runs Astro/TypeScript diagnostics.
+- `npm run test:cv` regenerates both English PDFs and verifies their contents and pagination with Python 3, Typst 0.14.0, Lato and pdftotext.
+- `npm run test:e2e` builds the site and runs Playwright Chromium against a dedicated production preview on port 4391.
+- `npm run verify` runs all three checks before deployment. Install Chromium with `npx playwright install chromium` once.
 - `node tests/check-links.mjs` scans files for URLs and checks link health (network required).
 
 ## Coding Style & Naming Conventions

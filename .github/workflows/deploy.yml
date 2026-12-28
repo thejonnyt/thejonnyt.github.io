@@ -32,17 +32,16 @@ jobs:
       - name: Install Typst
         uses: typst-community/setup-typst@v3
         with:
-          typst-version: 'latest'
+          typst-version: '0.14.0'
 
-      - name: Build CV
+      - name: Install CV and browser test dependencies
         run: |
-          cd Lebenslauf
-          python3 build-cv.py
-          typst compile cv.typ ../public/files/Johannes_Tauscher_CV.pdf
-          echo "✓ CV generated at public/files/Johannes_Tauscher_CV.pdf"
+          sudo apt-get update
+          sudo apt-get install -y fonts-lato poppler-utils
+          npx playwright install --with-deps chromium
 
-      - name: Build site
-        run: npm run build
+      - name: Verify CVs and production site
+        run: npm run verify
 
       - name: Disable Jekyll on publish dir
         run: |

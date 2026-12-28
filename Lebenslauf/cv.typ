@@ -65,7 +65,6 @@
   technologies: ("R", "Random Forests", "Decision Trees", "ggplot2"),
 )
 
-#pagebreak()
 #entry(
   "Intern, Data Analyst",
   "Westphalia DataLab GmbH",
@@ -84,7 +83,7 @@
 #align(center)[
   #text(size: 9pt, style: "italic", fill: gray-color)[For brevity, this CV is curated. A complete work history is available on my #link("https://thejonnyt.github.io")[webpage] or upon request.]
 ]
-#section("Education")
+#section("Education", break-before: true)
 
 #simple-entry(
   "M.Sc Data Science, Faculty of Mathematics and Computer Science",

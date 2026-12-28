@@ -166,7 +166,6 @@
     "endDate": "2019-10",
     "current": false,
     "cvInclude": true,
-    "pageBreakBefore": true,
     "description": "As a Data Analyst intern at Westphalia DataLab GmbH, I worked on a medical-diagnostics project combining 3D imaging and clinical data; developed and improved an experiment-tracking R/Shiny frontend and performed clinical-data analysis with Python and R.",
     "achievements": [
       "Improved an R Shiny interface for tracking experiments across MongoDB and PostgreSQL.",

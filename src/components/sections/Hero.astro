@@ -1,0 +1,174 @@
+---
+import { labels, type Portfolio } from '../../utils/portfolio';
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import profileImage from '../../assets/profile.jpg';
+
+interface Props {
+  profile: Portfolio['profile'];
+  lang: Portfolio['language'];
+}
+
+const { profile, lang } = Astro.props;
+const t = labels[lang];
+---
+
+<section class="hero section" aria-label={t.introduction}>
+  <div class="hero-content">
+    <div class="profile-image-wrapper">
+      <a href="/images/profile.jpg" target="_blank" rel="noopener noreferrer" aria-label={t.profilePhoto(profile.name)}>
+        <Image
+          src={profileImage}
+          alt={profile.name}
+          width={234}
+          height={234}
+          class="profile-image"
+          loading="eager"
+          fetchpriority="high"
+          format="webp"
+          widths={[234, 468]}
+          sizes="(max-width: 640px) 132px, 234px"
+        />
+      </a>
+    </div>
+    <div class="hero-text">
+      <h1>{profile.name}<span class="degree">, M.Sc.</span></h1>
+      <p class="tagline">{profile.title}</p>
+      <p class="text-muted hero-tagline">{profile.tagline}</p>
+
+      <div class="contact-links">
+        {profile.email && (
+          <a href={`mailto:${profile.email}`} class="contact-link" aria-label={t.email}>
+            <Icon name="mail" class="icon" ariaHidden="true" />
+            <span>Email</span>
+          </a>
+        )}
+        {profile.github && (
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" class="contact-link" aria-label={`GitHub ${t.profile} (${t.newTab})`}>
+            <Icon name="github" class="icon" ariaHidden="true" />
+            <span>GitHub</span>
+          </a>
+        )}
+        {profile.linkedin && (
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="contact-link" aria-label={`LinkedIn ${t.profile} (${t.newTab})`}>
+            <Icon name="linkedin" class="icon" ariaHidden="true" />
+            <span>LinkedIn</span>
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    margin-bottom: var(--space-md);
+    padding: var(--space-lg) 0;
+  }
+
+  .hero-content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  .profile-image-wrapper {
+    flex-shrink: 0;
+  }
+
+  .profile-image {
+    width: 234px;
+    height: 234px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-border);
+    transition: border-color var(--transition-normal), transform var(--transition-normal);
+  }
+
+  .profile-image:hover {
+    border-color: var(--color-accent);
+    transform: scale(1.05);
+  }
+
+  .hero-text {
+    flex: 1;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  .hero h1 .degree {
+    font-weight: 400;
+    opacity: 0.8;
+  }
+
+  .tagline {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-sm);
+    color: var(--color-muted);
+  }
+
+  .hero-tagline {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    transition: all var(--transition-fast);
+    font-size: 0.9rem;
+  }
+
+  .contact-link:hover {
+    background-color: var(--color-bg-secondary);
+    border-color: var(--color-accent);
+    transform: translateY(-1px);
+  }
+
+  .contact-link .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: var(--space-sm) 0; }
+    .hero .contact-links { gap: .5rem; margin-top: 1rem; }
+    .hero .contact-link { padding: .5rem; font-size: .82rem; }
+    .hero-content {
+      flex-direction: column;
+      text-align: center;
+      gap: var(--space-lg);
+    }
+
+    .profile-image {
+      width: 132px;
+      height: 132px;
+    }
+
+    .contact-links {
+      justify-content: center;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+    }
+
+    .tagline {
+      font-size: 1.25rem;
+    }
+  }
+</style>

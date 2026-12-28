@@ -5,6 +5,7 @@ import TechnicalTermTooltip from '../components/TechnicalTermTooltip.astro';
 import '../styles/global.css';
 
 interface Props {
+  glossaryIds: string[];
   title?: string;
   jobTitle?: string;
   description?: string;
@@ -76,7 +77,7 @@ const personJsonLd = {
 
     <title>{title}</title>
 
-    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)}></script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personJsonLd)}></script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
@@ -93,9 +94,9 @@ const personJsonLd = {
   </head>
   <body>
     <InteractiveBackground />
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#main-content" class="skip-link">{isGerman ? 'Zum Hauptinhalt' : 'Skip to main content'}</a>
     <slot />
-    <TechnicalTermTooltip />
+    <TechnicalTermTooltip ids={Astro.props.glossaryIds} />
 
     <script>import '../scripts/analytics-cloudflare.ts';</script>
   </body>

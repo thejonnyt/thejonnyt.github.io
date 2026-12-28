@@ -1,13 +1,7 @@
 ---
 import CopyResumeButton from './CopyResumeButton.astro';
 
-interface Props {
-  cvSource: any;
-}
-
-// Footer component
 const currentYear = new Date().getFullYear();
-const { cvSource } = Astro.props;
 ---
 
 <footer class="footer" role="contentinfo">
@@ -25,7 +19,7 @@ const { cvSource } = Astro.props;
         </a>
       </nav>
       <div class="footer-cv-actions">
-        <CopyResumeButton idPrefix="footer-cv" cvSource={cvSource} />
+        <CopyResumeButton idPrefix="footer-cv" />
       </div>
     </div>
   </div>

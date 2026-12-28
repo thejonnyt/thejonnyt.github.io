@@ -1,0 +1,209 @@
+---
+import { labels, type Portfolio } from '../../utils/portfolio';
+import SkillList from '../SkillList.astro';
+import AudioPlayer from '../AudioPlayer.astro';
+
+interface Props {
+  projects: Portfolio['projects'];
+  lang: Portfolio['language'];
+}
+
+const { projects, lang } = Astro.props;
+const t = labels[lang];
+---
+
+<section id="projects" class="section" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">{t.projects}</h2>
+  {projects.map((project, index) => (
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-title-area">
+          <h3>{project.name}</h3>
+          <p class="text-muted">{project.tagline}</p>
+        </div>
+        {project.links?.Video && (
+          <button
+            class="video-thumbnail"
+            data-project-index={index}
+            aria-label={t.playVideo(project.name)}
+            aria-expanded="false"
+            aria-controls={`video-container-${index}`}
+          >
+            <img
+              class="video-thumbnail-image"
+              src={`https://vumbnail.com/${project.links.Video.split('/').pop()}.jpg`}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="play-icon" aria-hidden="true">▶</div>
+          </button>
+        )}
+      </div>
+      {project.links?.Video && (
+        <div
+          class="video-container"
+          id={`video-container-${index}`}
+          data-project-index={index}
+          data-video-src={`https://player.vimeo.com/video/${project.links.Video.split('/').pop()}?h=15018e51f5`}
+          data-video-title={`${project.name} · ${t.video}`}
+          style="display: none;"
+          role="region"
+          aria-label={`${project.name} · ${t.video}`}
+        />
+      )}
+      <p>{project.description}</p>
+      {project.highlights && (
+        <ul>
+          {project.highlights.map((highlight: string) => (
+            <li>{highlight}</li>
+          ))}
+        </ul>
+      )}
+      <SkillList group={`project-${project.id}`} skills={project.technologies} />
+      {project.links?.Podcast && (
+        <AudioPlayer src={project.links.Podcast} title={t.podcast} />
+      )}
+      {project.links && Object.keys(project.links).length > 0 && (
+        <div class="project-links">
+          {Object.entries(project.links).map(([label, url]) => {
+            if (!url || label === 'Video' || label === 'Podcast') return null;
+            return (
+              <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} (${t.newTab})`}>{label} →</a>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  ))}
+</section>
+
+<style>
+  .project-card {
+    margin-bottom: var(--space-xl);
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    transition: border-color var(--transition-normal);
+  }
+
+  .project-card:hover {
+    border-color: var(--color-accent);
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-md);
+  }
+
+  .project-title-area {
+    flex: 1;
+  }
+
+  .project-card h3 {
+    margin-bottom: var(--space-xs);
+  }
+
+  .video-thumbnail {
+    width: 120px;
+    height: 68px;
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-hover) 100%);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+  }
+
+  .video-thumbnail-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .video-thumbnail::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    z-index: 1;
+  }
+
+  .video-thumbnail:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3);
+  }
+
+  .video-thumbnail:hover::before {
+    opacity: 1;
+  }
+
+  .play-icon {
+    color: white;
+    font-size: 2rem;
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .video-container {
+    margin-bottom: var(--space-lg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    animation: slideDown 0.3s ease-out;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .video-container :global(iframe) {
+    display: block;
+    width: 100%;
+  }
+
+  .project-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-top: var(--space-md);
+  }
+
+  @media (max-width: 640px) {
+    .project-header {
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .video-thumbnail {
+      width: 100%;
+      height: 180px;
+    }
+
+    .video-container :global(iframe) {
+      height: 250px;
+    }
+  }
+</style>

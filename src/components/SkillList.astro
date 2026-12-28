@@ -1,0 +1,29 @@
+---
+import SkillTag from './SkillTag.astro';
+
+interface Props {
+  group: string;
+  skills: string[];
+}
+
+const { group, skills } = Astro.props;
+---
+
+<div class={group === 'skills' ? 'skills-grid' : 'tags'}>
+  {skills.map((skill, index) => (
+    <SkillTag skillName={skill} instanceId={`${group}-${index}`} />
+  ))}
+</div>
+
+<style>
+  .tags, .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+  }
+
+  .skills-grid {
+    margin-top: var(--space-lg);
+  }
+</style>

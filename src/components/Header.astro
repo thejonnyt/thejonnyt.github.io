@@ -1,114 +1,53 @@
 ---
 import CopyResumeButton from './CopyResumeButton.astro';
+import ResumeExport from './ResumeExport.astro';
+import type { Portfolio } from '../utils/portfolio';
 
 interface Props {
-  cvSource: any;
+  cvSource: Portfolio;
 }
 
-// Header component with navigation
-// Get current path to determine language
-const currentPath = Astro.url.pathname;
-const isGerman = currentPath.startsWith('/de');
 const { cvSource } = Astro.props;
+const isGerman = cvSource.language === 'de';
+const sections = [
+  ['projects', 'Projects', 'Projekte', isGerman ? 'Projekte' : 'Prjcts'],
+  ['experience', 'Experience', 'Erfahrung', 'Exp'],
+  ['education', 'Education', 'Ausbildung', 'Edu'],
+  ['about', 'About', 'Über mich', 'About'],
+  ['contact', 'Contact', 'Kontakt', isGerman ? 'Kontakt' : 'Contact']
+];
 ---
 
+<ResumeExport source={cvSource} />
 <header class="header" role="banner">
   <div class="progress-bar" aria-hidden="true"></div>
   <div class="header-wrapper">
-    <a href={isGerman ? '/de' : '/'} class="logo" aria-label={isGerman ? "Startseite" : "Home"}>Johannes Tauscher</a>
+    <a href={isGerman ? '/de/' : '/'} class="logo" aria-label={isGerman ? "Startseite" : "Home"}>Johannes Tauscher</a>
 
     <div class="header-content container">
       <nav class="nav" role="navigation" aria-label={isGerman ? "Hauptnavigation" : "Main navigation"}>
         <ul class="nav-links" role="list">
-          {isGerman ? (
-            <>
-              <li>
-                <a href="#projects" data-section="projects" aria-label="Projekte">
-                  <span class="nav-label full">Projekte</span>
-                  <span class="nav-label short" aria-hidden="true">Projekte</span>
-                </a>
-                <div class="section-indicator"></div>
-              </li>
-              <li>
-                <a href="#experience" data-section="experience" aria-label="Erfahrung">
-                  <span class="nav-label full">Erfahrung</span>
-                  <span class="nav-label short" aria-hidden="true">Exp</span>
-                </a>
-                <div class="section-indicator"></div>
-              </li>
-              <li>
-                <a href="#education" data-section="education" aria-label="Ausbildung">
-                  <span class="nav-label full">Ausbildung</span>
-                  <span class="nav-label short" aria-hidden="true">Edu</span>
-                </a>
-                <div class="section-indicator"></div>
-              </li>
-              <li>
-                <a href="#about" data-section="about" aria-label="Über mich">
-                  <span class="nav-label full">Über mich</span>
-                  <span class="nav-label short" aria-hidden="true">About</span>
-                </a>
-                <div class="section-indicator"></div>
-              </li>
-              <li>
-                <a href="#contact" data-section="contact" aria-label="Kontakt">
-                  <span class="nav-label full">Kontakt</span>
-                  <span class="nav-label short" aria-hidden="true">Kontakt</span>
-                </a>
-                <div class="section-indicator"></div>
-              </li>
-            </>
-          ) : (
-            <>
-              <li>
-                <a href="#projects" data-section="projects" aria-label="Projects">
-                  <span class="nav-label full">Projects</span>
-                  <span class="nav-label short" aria-hidden="true">Prjcts</span>
-                </a>
-                <div class="section-indicator"></div>
-              </li>
-              <li>
-                <a href="#experience" data-section="experience" aria-label="Experience">
-                  <span class="nav-label full">Experience</span>
-                  <span class="nav-label short" aria-hidden="true">Exp</span>
-                </a>
-                <div class="section-indicator"></div>
-              </li>
-              <li>
-                <a href="#education" data-section="education" aria-label="Education">
-                  <span class="nav-label full">Education</span>
-                  <span class="nav-label short" aria-hidden="true">Edu</span>
-                </a>
-                <div class="section-indicator"></div>
-              </li>
-              <li>
-                <a href="#about" data-section="about" aria-label="About">
-                  <span class="nav-label full">About</span>
-                  <span class="nav-label short" aria-hidden="true">About</span>
-                </a>
-                <div class="section-indicator"></div>
-              </li>
-              <li>
-                <a href="#contact" data-section="contact" aria-label="Contact">
-                  <span class="nav-label full">Contact</span>
-                  <span class="nav-label short" aria-hidden="true">Contact</span>
-                </a>
-                <div class="section-indicator"></div>
-              </li>
-            </>
-          )}
+          {sections.map(([id, en, de, short]) => (
+            <li>
+              <a href={`#${id}`} data-section={id} aria-label={isGerman ? de : en}>
+                <span class="nav-label full">{isGerman ? de : en}</span>
+                <span class="nav-label short" aria-hidden="true">{short}</span>
+              </a>
+              <div class="section-indicator"></div>
+            </li>
+          ))}
         </ul>
       </nav>
     </div>
 
     <div class="header-actions">
       <div class="header-copy-actions">
-        <CopyResumeButton idPrefix="header-cv" cvSource={cvSource} />
+        <CopyResumeButton idPrefix="header-cv" />
       </div>
       <div class="lang-switcher" role="navigation" aria-label={isGerman ? "Sprachauswahl" : "Language selection"}>
         <a href="/" class={!isGerman ? 'active' : ''} aria-label="English" aria-current={!isGerman ? 'page' : undefined} lang="en">EN</a>
         <span class="separator" aria-hidden="true">/</span>
-        <a href="/de" class={isGerman ? 'active' : ''} aria-label="Deutsch" aria-current={isGerman ? 'page' : undefined} lang="de">DE</a>
+        <a href="/de/" class={isGerman ? 'active' : ''} aria-label="Deutsch" aria-current={isGerman ? 'page' : undefined} lang="de">DE</a>
       </div>
     </div>
   </div>

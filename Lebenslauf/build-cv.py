@@ -201,7 +201,7 @@ def generate_experience_section(
 
 def generate_education_section(data: List[Dict], variant: str) -> str:
     """Generate education section from JSON."""
-    lines = ['#section("Education")\n']
+    lines = ['#section("Education", break-before: true)\n']
 
     for edu in data:
         institution = escape_typst(edu.get("institution", ""))

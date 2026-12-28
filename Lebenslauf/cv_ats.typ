@@ -65,7 +65,6 @@
   technologies: ("R", "Random Forests", "Decision Trees", "ggplot2"),
 )
 
-#pagebreak()
 #entry(
   "Intern, Data Analyst",
   "Westphalia DataLab GmbH",
@@ -79,7 +78,7 @@
   technologies: ("Python", "R Shiny", "MongoDB", "PostgreSQL"),
 )
 
-#section("Education")
+#section("Education", break-before: true)
 
 #simple-entry(
   "M.Sc Data Science, Faculty of Mathematics and Computer Science",

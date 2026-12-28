@@ -124,6 +124,8 @@
   achievements: (),
   technologies: ()
 ) = {
+  set par(spacing: 1.05em)
+
   // Title row
   grid(
     columns: (1fr, auto),

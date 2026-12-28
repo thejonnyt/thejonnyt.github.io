@@ -1,0 +1,155 @@
+---
+import { labels, type Portfolio } from '../../utils/portfolio';
+import SkillList from '../SkillList.astro';
+import TermText from '../TermText.astro';
+
+interface Props {
+  kind: 'education' | 'experience';
+  portfolio: Portfolio;
+}
+
+const { portfolio, kind } = Astro.props;
+const t = labels[portfolio.language];
+const visibleCount = 5;
+const work = kind === 'experience';
+const dates = work
+  ? JSON.stringify(portfolio.experience.map(({ startDate, endDate, current }) => ({ startDate, endDate, current })))
+  : undefined;
+const items = work
+  ? portfolio.experience.map(job => ({
+      ...job,
+      title: job.position,
+      organization: job.company,
+      endDate: job.current ? 'present' : job.endDate,
+      points: job.achievements
+    }))
+  : portfolio.education.map(study => ({
+      ...study,
+      title: `${study.degree} in ${study.field}`,
+      organization: study.institution,
+      description: 'description' in study ? String(study.description) : '',
+      points: study.highlights,
+      technologies: []
+    }));
+
+const dateFormat = new Intl.DateTimeFormat(t.locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+function formatDate(value: string) {
+  return value === 'present' ? t.present : dateFormat.format(new Date(value));
+}
+---
+
+<section
+  id={kind}
+  class="section"
+  aria-labelledby={`${kind}-heading`}
+  data-experience={dates}
+  data-toggle-more-singular={work ? t.moreYear : undefined}
+  data-toggle-more-plural={work ? t.moreYears : undefined}
+  data-toggle-less={work ? t.lessExperience : undefined}
+  data-toggle-more-fallback={work ? t.moreExperience : undefined}
+>
+  <h2 id={`${kind}-heading`}>{t[kind]}</h2>
+  {items.map((item, index) => (
+    <div
+      class="timeline-item"
+      data-experience-index={work ? index : undefined}
+      data-hidden={work ? String(index >= visibleCount) : undefined}
+    >
+      <div class="timeline-header">
+        <div>
+          <h3>{item.title}</h3>
+          <p class="text-muted">{item.organization} • {item.location}</p>
+        </div>
+        <p class="text-muted date">
+          {formatDate(item.startDate)} - {formatDate(item.endDate)}
+        </p>
+      </div>
+      {item.description && <TermText text={item.description} as="p" />}
+      {item.points.length > 0 && (
+        <ul>
+          {item.points.map(point => <TermText text={point} as="li" />)}
+        </ul>
+      )}
+      {item.technologies.length > 0 && (
+        <SkillList group={`${kind}-${item.id}`} skills={item.technologies} />
+      )}
+    </div>
+  ))}
+  {work && items.length > visibleCount && (
+    <button class="experience-toggle" aria-expanded="false" id="experience-toggle">
+      <span class="toggle-text">{t.moreExperience}</span>
+      <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  )}
+</section>
+
+<style>
+  .timeline-item {
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .timeline-item:last-child {
+    border-bottom: none;
+  }
+
+  .timeline-item[data-hidden="true"] {
+    display: none;
+  }
+
+  .experience-toggle {
+    background: transparent;
+    border: none;
+    color: var(--color-accent);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) 0;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color var(--transition-fast);
+    margin-top: var(--space-md);
+    font-family: inherit;
+  }
+
+  .experience-toggle:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .experience-toggle .chevron {
+    transition: transform var(--transition-normal);
+    flex-shrink: 0;
+  }
+
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-md);
+    gap: var(--space-lg);
+  }
+
+  .timeline-header h3 {
+    margin-bottom: var(--space-xs);
+  }
+
+  .date {
+    white-space: nowrap;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 640px) {
+    .timeline-header {
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .date {
+      white-space: normal;
+    }
+  }
+</style>

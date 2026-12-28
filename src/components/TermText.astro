@@ -7,11 +7,11 @@ import { parseTerms } from '../utils/glossary';
 
 interface Props {
   text: string;
-  as?: 'p' | 'span' | 'div' | 'li';
+  as?: 'p' | 'span' | 'div' | 'li' | 'h3';
   class?: string;
 }
 
-const { text, as: Element = 'span', class: className = '' } = Astro.props;
+const { text, as: Element = 'span', class: className = '' }: Props = Astro.props;
 
 const parsedHtml = parseTerms(text);
 ---

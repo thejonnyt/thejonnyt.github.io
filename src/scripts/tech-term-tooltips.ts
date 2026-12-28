@@ -11,7 +11,6 @@ type GlossaryData = {
 
 let glossaryCache: Map<string, GlossaryTerm> | null = null;
 let tooltipEl: HTMLElement | null = null;
-let currentTerm: string | null = null;
 let hideTimeout: number | null = null;
 
 function getGlossary(): Map<string, GlossaryTerm> {
@@ -73,7 +72,6 @@ function hideTooltip(): void {
   if (!tooltipEl) return;
   tooltipEl.classList.remove('visible');
   tooltipEl.setAttribute('aria-hidden', 'true');
-  currentTerm = null;
 }
 
 function scheduleHide(): void {
@@ -96,8 +94,6 @@ function showTooltip(termId: string, targetElement: Element): void {
     window.clearTimeout(hideTimeout);
   }
 
-  currentTerm = termId;
-
   const title = tooltipEl.querySelector('.tooltip-title') as HTMLElement | null;
   const definition = tooltipEl.querySelector('.tooltip-definition') as HTMLElement | null;
   const linksContainer = tooltipEl.querySelector('.tooltip-links') as HTMLElement | null;
@@ -106,18 +102,16 @@ function showTooltip(termId: string, targetElement: Element): void {
   if (definition) definition.textContent = term.definition;
 
   if (linksContainer) {
-    if (term.links && term.links.length > 0) {
-      linksContainer.innerHTML = term.links
-        .map(
-          (link) =>
-            `<a href="${link.href}" target="_blank" rel="noopener noreferrer">${link.text} →</a>`
-        )
-        .join('');
-      linksContainer.style.display = 'block';
-    } else {
-      linksContainer.innerHTML = '';
-      linksContainer.style.display = 'none';
-    }
+    const links = (term.links ?? []).map(({ href, text }) => {
+      const link = document.createElement('a');
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = `${text} →`;
+      return link;
+    });
+    linksContainer.replaceChildren(...links);
+    linksContainer.style.display = links.length ? 'block' : 'none';
   }
 
   positionTooltip(targetElement);
@@ -172,7 +166,8 @@ function bindTooltipEvents(): void {
 function initTechTermTooltips(): void {
   tooltipEl = document.getElementById('tech-term-tooltip') as HTMLElement | null;
   if (!tooltipEl) return;
-  getGlossary();
+  if (hideTimeout) window.clearTimeout(hideTimeout);
+  glossaryCache = null;
   bindTooltipEvents();
 }
 

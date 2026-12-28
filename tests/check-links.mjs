@@ -2,7 +2,7 @@ import fs from 'fs/promises';
 import path from 'path';
 
 const URL_REGEX = /https?:[^"'`<>|]+/g;
-const EXCLUDED_DIRS = ['node_modules', 'dist', 'output', '.git', '.astro', '.vscode'];
+const EXCLUDED_DIRS = ['archive', 'test-results', 'node_modules', 'dist', 'output', '.git', '.astro', '.vscode'];
 const EXCLUDED_FILES = ['package-lock.json', 'link-check-report.md', 'check-links.mjs'];
 const EXCLUDED_URL_PATTERNS = [
     /registry.npmjs.org/,

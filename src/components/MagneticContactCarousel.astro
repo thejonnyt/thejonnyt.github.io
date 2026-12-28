@@ -1,49 +1,32 @@
 ---
 import Icon from './Icon.astro';
+import { cvLabels, pdfPath } from '../utils/resume';
+import type { Language } from '../utils/language';
 
 interface Props {
   email: string;
-  language?: 'en' | 'de';
-  cvSource: any;
+  language: Language;
 }
 
-const { email, language = 'en', cvSource } = Astro.props;
-
-const labels = {
-  en: {
-    download: 'Download CV',
-    email: 'Send me an email',
-    copy: 'Copy CV',
-    copySuccess: 'Copied!',
-  },
-  de: {
-    download: 'CV herunterladen',
-    email: 'Email schreiben',
-    copy: 'CV kopieren',
-    copySuccess: 'Kopiert!',
-  }
-};
-
-const text = labels[language];
+const { email, language } = Astro.props;
+const text = cvLabels[language];
 ---
 
-<div
-  class="magnetic-carousel"
-  data-magnetic-carousel
-  data-cv-source={JSON.stringify(cvSource)}
->
-  <button
+<div class="magnetic-carousel" data-magnetic-carousel>
+  <a
+    href={pdfPath}
+    download
     class="carousel-card carousel-card--download"
     data-card="download"
-    aria-label={text.download}
+    aria-label={text.pdf}
   >
     <Icon name="download" class="card-icon" ariaHidden="true" />
     <span class="card-label">{text.download}</span>
-    <div class="tooltip" role="tooltip">
-      <strong>Human-Readable CV (PDF)</strong>
-      <p>Download a printable PDF version of the CV, optimized for human readers and traditional application processes.</p>
-    </div>
-  </button>
+    <span class="tooltip" role="tooltip">
+      <strong>{text.pdf}</strong>
+      <span>{text.pdfDetail}</span>
+    </span>
+  </a>
 
   <a
     href={`mailto:${email}`}
@@ -58,36 +41,19 @@ const text = labels[language];
   <button
     class="carousel-card carousel-card--copy"
     data-card="copy"
-    aria-label={text.copy}
+    type="button"
+    data-action="copy"
+    aria-label={text.json}
   >
     <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
       <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
     </svg>
     <span class="card-label">{text.copy}</span>
-    <div class="tooltip" role="tooltip">
-      <strong>Machine-Readable CV (JSON)</strong>
-      <p>Copy structured JSON data for AI-powered CV screening tools, LLMs, and automated processing systems. No prompt injection—just clean, structured information.</p>
-    </div>
-  </button>
-</div>
-
-<!-- Toast notification -->
-<div id="magnetic-carousel-toast" class="toast-notification">
-  <div class="toast-icon">
-    <svg class="toast-icon-success" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M16.6667 5L7.50004 14.1667L3.33337 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <svg class="toast-icon-error" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </div>
-  <span class="toast-message"></span>
-  <button class="toast-close" aria-label="Close notification">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="18" y1="6" x2="6" y2="18"></line>
-      <line x1="6" y1="6" x2="18" y2="18"></line>
-    </svg>
+    <span class="tooltip" role="tooltip">
+      <strong>{text.json}</strong>
+      <span>{text.jsonDetail}</span>
+    </span>
   </button>
 </div>
 
@@ -197,7 +163,7 @@ const text = labels[language];
     transform: translateX(-50%) translateY(-50%) rotate(45deg);
   }
 
-  .carousel-card:hover .tooltip {
+  .carousel-card:is(:hover, :focus-visible) .tooltip {
     opacity: 1;
     visibility: visible;
     transform: translateX(-50%) translateY(0);
@@ -215,7 +181,8 @@ const text = labels[language];
     text-align: left;
   }
 
-  .tooltip p {
+  .tooltip > span {
+    display: block;
     margin: 0;
     font-size: 0.85rem;
     line-height: 1.6;
@@ -263,90 +230,6 @@ const text = labels[language];
     }
   }
 
-  /* Toast notification */
-  .toast-notification {
-    position: fixed;
-    top: -100px;
-    right: var(--space-lg);
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    background: var(--color-background);
-    border: 2px solid var(--color-accent);
-    color: var(--color-foreground);
-    padding: var(--space-sm) var(--space-md);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-    z-index: 10000;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .toast-notification.show {
-    transform: translateY(calc(100px + var(--space-lg)));
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .toast-icon {
-    flex-shrink: 0;
-    color: var(--color-accent);
-  }
-
-  .toast-close {
-    background: none;
-    border: none;
-    padding: 4px;
-    margin-left: var(--space-xs);
-    cursor: pointer;
-    color: var(--color-muted);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 4px;
-    transition: all 0.2s ease;
-    flex-shrink: 0;
-  }
-
-  .toast-close:hover {
-    background: var(--color-border);
-    color: var(--color-foreground);
-  }
-
-  .toast-close:active {
-    transform: scale(0.9);
-  }
-
-  .toast-icon-success {
-    display: none;
-  }
-
-  .toast-icon-error {
-    display: none;
-  }
-
-  .toast-notification.success .toast-icon-success {
-    display: block;
-  }
-
-  .toast-notification.error .toast-icon-error {
-    display: block;
-    color: #dc2626;
-  }
-
-  .toast-message {
-    font-size: 0.9rem;
-    font-weight: 500;
-  }
-
-  @media (max-width: 640px) {
-    .toast-notification {
-      right: var(--space-md);
-      left: var(--space-md);
-      max-width: calc(100vw - var(--space-md) * 2);
-    }
-  }
   @media (max-width: 640px) {
     .tooltip { display: none; }
   }

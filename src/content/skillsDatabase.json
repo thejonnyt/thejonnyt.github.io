@@ -474,7 +474,7 @@
     },
     "SpaCy": {
       "category": "Analysis, ML & AI",
-      "level": "competent;",
+      "level": "competent",
       "yearsOfExperience": 1,
       "description": "NLP library for tokenization, tagging, and pipelines",
       "usedIn": [
@@ -771,34 +771,19 @@
       "featured": false
     }
   },
-  "categoryGoals": {
-    "Programming Languages": {
-      "proficiencyTarget": 4.0,
-      "experienceTarget": 5,
-      "description": "I want to get to know Rust and lean more into functional programming paradigms. Furthermore, I want to build more complex projcets and packages using Python. I am proud to be a non-jupyter data scientist but I also have room to improve, and I look forward to it!"
-    },
-    "Backend & DevOps": {
-      "proficiencyTarget": 3.5,
-      "experienceTarget": 4,
-      "description": "I am strong using Docker/Containers but I lack experience when it comes to cloud services, orchestration and monitoring. Hands-on experience on these topics would boost my skills significantly."
-    },
-    "Web & Creative": {
-      "proficiencyTarget": 1.5,
-      "experienceTarget": 3,
-      "description": "I never learned web development. I am self-taught. If possible, I'll leave the field to designated professionals but I want to be able to communicate with them on a solid technical level and fix any issues that may arise."
-    },
-    "Analysis, ML & AI": {
-      "proficiencyTarget": 4,
-      "experienceTarget": 5,
-      "description": [
-        "I very well know my way around Analysis, ML & AI. Yet knowing only isn't enough. I want to build more complex AI systems and products to solidify that knowledge.",
-        "Statistics and Numbers are the energy that fuels my thinking. I want to further deepen my knowledge in statistical methods and Analysis, ML & AI techniques to become an even better data scientist to solve even harder problems."
-      ]
-    },
-    "Tools & Systems": {
-      "proficiencyTarget": 3.5,
-      "experienceTarget": 8,
-      "description": "I love automation. Anything I touch for the third time is touched one time to often. Ideally, I want to maintain deep expertise in essential development tools and workflows to stay true to my automation philosophy."
+  "categoryColors": {
+    "Programming Languages": "#3b82f6",
+    "Backend & DevOps": "#f59e0b",
+    "Analysis, ML & AI": "#10b981",
+    "Microsoft": "#0078d4",
+    "Tools & Systems": "#64748b",
+    "Web & Creative": "#ec4899"
+  },
+  "qualitativeSkills": {
+    "Creativity": {
+      "category": "Web & Creative",
+      "description": "Developed campaign ideas and designed personalized materials for the THW Kiel team.",
+      "usedIn": ["Red Bull Germany GmbH"]
     }
   }
 }
