@@ -130,3 +130,19 @@ test.describe('site smoke', () => {
     expect(pageErrors, `Page errors: ${pageErrors.join(' | ')}`).toEqual([]);
   });
 });
+
+for (const path of ['/', '/de/']) {
+  test(`Microsoft skills show LVB experience on hover at ${path}`, async ({ page }) => {
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    for (const name of ['Azure', 'Microsoft Power Platform', 'Power Apps', 'Power Automate', 'Copilot Studio', 'SharePoint', 'Azure CLI']) {
+      const tag = page.locator(`#experience [data-skill="${name}"]`);
+      await tag.hover();
+      const tooltip = tag.getByRole('tooltip');
+      await expect(tooltip).toBeVisible();
+      await expect(tooltip.locator('.tooltip-category')).toHaveText('Microsoft');
+      await expect(tooltip.locator('.star.filled')).toHaveCount(2);
+      await expect(tooltip).toContainText('1 year of experience');
+      await expect(tooltip).toContainText('Leipziger Verkehrsbetriebe (LVB)');
+    }
+  });
+}

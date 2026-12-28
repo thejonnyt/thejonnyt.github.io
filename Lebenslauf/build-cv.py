@@ -330,7 +330,7 @@ def generate_skills_section(data: Dict, skills_mode: str) -> str:
         if include and not skill_data.get("excludeFromCv", False):
             if category not in categories:
                 categories[category] = []
-            categories[category].append(skill_name)
+            categories[category].append(skill_data.get("cvLabel", skill_name))
 
     # Build skills section
     lines.append("#skills-section((")

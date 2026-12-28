@@ -126,4 +126,5 @@
   ("Analysis, ML & AI", ("NLP", "Statistics", "RAG", "PyTorch", "scikit-learn",)),
   ("Backend & DevOps", ("Docker", "gRPC", "PostgreSQL", "Qdrant", "CI/CD", "FastAPI",)),
   ("Tools & Systems", ("Linux", "git",)),
+  ("Microsoft", ("Azure", "Power Platform", "Power Apps", "Power Automate flows", "Copilot Studio agents", "SharePoint",)),
 ))

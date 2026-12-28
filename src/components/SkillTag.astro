@@ -35,6 +35,7 @@ const categoryColors: Record<string, string> = {
   'Databases': '#8b5cf6', // purple
   'Backend & DevOps': '#f59e0b', // amber
   'Analysis, Machine Learning & AI': '#10b981', // emerald
+  'Microsoft': '#0078d4',
   'Tools & Systems': '#64748b', // slate
   'Web & Creative': '#ec4899', // fuchsia
   'Business & Strategy': '#84cc16', // lime
@@ -81,7 +82,7 @@ const tooltipId = (showTooltip && skillData)
         )}
       </div>
       <span class="tooltip-level">{skillData.level}</span>
-      <span class="tooltip-experience">{skillData.yearsOfExperience}+ years experience</span>
+      <span class="tooltip-experience">{skillData.yearsOfExperience === 1 ? '1 year of experience' : `${skillData.yearsOfExperience}+ years of experience`}</span>
       {skillData.description && (
         <span class="tooltip-description">{skillData.description}</span>
       )}

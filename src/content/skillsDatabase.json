@@ -696,6 +696,79 @@
         "Westphalia DataLab GmbH"
       ],
       "featured": false
+    },
+    "Azure": {
+      "category": "Microsoft",
+      "level": "competent",
+      "yearsOfExperience": 1,
+      "description": "Manage Azure resources for digital projects at LVB.",
+      "usedIn": [
+        "Leipziger Verkehrsbetriebe (LVB)"
+      ],
+      "featured": true
+    },
+    "Microsoft Power Platform": {
+      "category": "Microsoft",
+      "level": "competent",
+      "yearsOfExperience": 1,
+      "description": "Manage environments and connector policies for business applications.",
+      "usedIn": [
+        "Leipziger Verkehrsbetriebe (LVB)"
+      ],
+      "featured": true,
+      "cvLabel": "Power Platform"
+    },
+    "Power Apps": {
+      "category": "Microsoft",
+      "level": "competent",
+      "yearsOfExperience": 1,
+      "description": "Build a questionnaire and editor for a quality assurance team of around 30 people.",
+      "usedIn": [
+        "Leipziger Verkehrsbetriebe (LVB)"
+      ],
+      "featured": true
+    },
+    "Power Automate": {
+      "category": "Microsoft",
+      "level": "competent",
+      "yearsOfExperience": 1,
+      "description": "Build flows that detect new RSS articles and send them to a Copilot Studio agent.",
+      "usedIn": [
+        "Leipziger Verkehrsbetriebe (LVB)"
+      ],
+      "featured": true,
+      "cvLabel": "Power Automate flows"
+    },
+    "Copilot Studio": {
+      "category": "Microsoft",
+      "level": "competent",
+      "yearsOfExperience": 1,
+      "description": "Apply AI engineering to build agents that summarize articles and rank them by relevance.",
+      "usedIn": [
+        "Leipziger Verkehrsbetriebe (LVB)"
+      ],
+      "featured": true,
+      "cvLabel": "Copilot Studio agents"
+    },
+    "SharePoint": {
+      "category": "Microsoft",
+      "level": "competent",
+      "yearsOfExperience": 1,
+      "description": "Automate progress updates for digital initiatives using SharePoint and Teams.",
+      "usedIn": [
+        "Leipziger Verkehrsbetriebe (LVB)"
+      ],
+      "featured": true
+    },
+    "Azure CLI": {
+      "category": "Microsoft",
+      "level": "competent",
+      "yearsOfExperience": 1,
+      "description": "Use the command line to manage Azure resources.",
+      "usedIn": [
+        "Leipziger Verkehrsbetriebe (LVB)"
+      ],
+      "featured": false
     }
   },
   "categoryGoals": {
